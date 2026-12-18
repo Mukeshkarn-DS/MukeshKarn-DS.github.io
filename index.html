@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mukesh Karn — Data Analyst &amp; Data Science Portfolio</title>
+  <meta name="description" content="Data Science and Data Analytics portfolio of Mukesh Karn (B.Sc. Data Science, B.K. Birla College, Kalyan). Projects, dashboards, datasets, and business case studies." />
+  <meta name="author" content="Mukesh Karn" />
+  <meta property="og:title" content="Mukesh Karn — Turning Data Into Business Decisions" />
+  <meta property="og:description" content="Data Analytics, Business Intelligence, Supply Chain and Retail E-Commerce portfolio by Mukesh Karn." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mukesh Karn",
+    "jobTitle": "Aspiring Data Analyst & Data Scientist",
+    "alumniOf": "B.K. Birla College, Kalyan, Maharashtra, India",
+    "sameAs": [
+      "https://github.com/Mukeshkarn-DS",
+      "https://www.linkedin.com/in/mukesh-karn-01-136kumar/"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #f1f5f9;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --radius: 8px;
+      --max-w: 1120px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--text);
+      color: #fff;
+      padding: 8px 14px;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 12px; top: 12px; border-radius: 6px; }
+
+    .container {
+      width: min(100% - 32px, var(--max-w));
+      margin-inline: auto;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: nowrap;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .menu-toggle {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding: 12px 16px 16px;
+    }
+    .mobile-nav.open { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .mobile-nav a {
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--bg-subtle); text-decoration: none; }
+    .btn-primary {
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1e293b; }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+
+    /* Sections */
+    .section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section:last-of-type { border-bottom: none; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .section-desc {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 48px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4.5vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+      color: var(--text);
+    }
+    .hero-intro {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin: 0 0 22px;
+      max-width: 620px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .hero-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .hero-card h2 {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+    }
+    .meta-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .meta-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .meta-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .meta-k { color: var(--text-muted); }
+    .meta-v { font-weight: 600; color: var(--text); text-align: right; }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .stat-label { font-size: 12px; color: var(--text-muted); }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+    .badge-teal { background: var(--accent-soft); border-color: #99f6e4; color: var(--accent); }
+    .badge-blue { background: var(--blue-soft); border-color: #bfdbfe; color: var(--blue); }
+    .badge-warn { background: var(--warn-soft); border-color: #fde68a; color: var(--warn); }
+    .badge-private { background: var(--danger-soft); border-color: #fecaca; color: var(--danger); }
+
+    /* Filter Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    .input, .select, .textarea {
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 13px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: 2px solid rgba(15, 118, 110, 0.25);
+      border-color: var(--accent);
+    }
+    .search-input { flex: 1 1 220px; min-width: 180px; }
+
+    /* Project Card */
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.15s ease;
+    }
+    .project-card:hover { border-color: #94a3b8; }
+    .project-thumb {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    .project-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      margin: 6px 0 4px;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* Tables */
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      background: var(--bg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 600;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .empty-state strong { color: var(--text); display: block; margin-bottom: 6px; }
+
+    /* Owner Management Panel */
+    .owner-panel {
+      display: none;
+      margin: 24px 0 0;
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid #99f6e4;
+      background: var(--accent-soft);
+    }
+    .owner-panel.open { display: block; }
+    .owner-notice {
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin: 12px 0 16px;
+    }
+    .owner-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+    }
+
+    /* Modals & Independent Case Study View */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: min(100%, 920px);
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.25);
+    }
+    .modal-box.narrow { width: min(100%, 440px); }
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-body { padding: 22px; }
+
+    /* Case Study 16-Section Formatting */
+    .cs-section {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cs-section:last-child { border-bottom: none; }
+    .cs-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .cs-heading {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      margin: 2px 0 8px;
+      color: var(--text);
+    }
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      margin: 8px 0 0;
+    }
+    .embed-frame {
+      width: 100%;
+      height: 420px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      margin-top: 10px;
+    }
+
+    /* Form Grid */
+    .form-fieldset {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: 0 0 18px;
+      background: var(--bg-subtle);
+    }
+    .form-fieldset legend {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      padding: 0 6px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .field .hint { font-size: 11px; color: var(--text-muted); }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      padding: 24px 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      background: var(--text);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero { grid-template-columns: 1fr; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4, .form-grid, .stats-strip { grid-template-columns: 1fr; }
+      .section { padding: 38px 0; }
+      .hero { padding: 36px 0 32px; }
+      .modal-body, .modal-header { padding: 14px; }
+    }
+    @media print {
+      .site-header, .site-footer, .owner-panel, .no-print { display: none !important; }
+      .modal-backdrop { position: static; background: none; padding: 0; }
+      .modal-box { box-shadow: none; border: none; max-height: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#home" class="brand">
+        <span class="brand-name">Mukesh Karn</span>
+        <span class="brand-sub">Data Science &amp; Analytics Portfolio</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#projects">Projects</a>
+        <a href="#dashboards">Dashboards</a>
+        <a href="#datasets">Datasets</a>
+        <a href="#case-studies">Case Studies</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button id="menuToggle" type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#projects">Projects</a>
+      <a href="#dashboards">Dashboards</a>
+      <a href="#datasets">Datasets</a>
+      <a href="#case-studies">Case Studies</a>
+      <a href="#skills">Technical Skills</a>
+      <a href="#experience">Experience &amp; Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container">
+
+    <!-- OWNER WORKSPACE (Browser-local editor; hidden until Manage Portfolio is clicked) -->
+    <section id="ownerPanel" class="owner-panel" aria-label="Local Portfolio Manager">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div>
+          <strong style="font-size:15px;color:var(--accent);">Portfolio Owner Workspace (Browser-Local Editor)</strong>
+          <div style="font-size:12px;color:var(--text-secondary);">Manually add, edit, draft, publish, back up, or export your portfolio website.</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button id="btnNewProject" type="button" class="btn btn-accent btn-sm">+ Add Project</button>
+          <button id="btnLoadTemplate" type="button" class="btn btn-sm">Load Draft Template</button>
+          <button id="btnProfileSettings" type="button" class="btn btn-sm">Edit Contact &amp; Resume</button>
+          <button id="btnExportHtml" type="button" class="btn btn-primary btn-sm">Download Updated index.html</button>
+          <button id="btnExportJson" type="button" class="btn btn-sm">Backup JSON</button>
+          <button id="btnImportJson" type="button" class="btn btn-sm">Restore JSON</button>
+          <input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;" />
+          <button id="btnCloseOwner" type="button" class="btn btn-sm">Close</button>
+        </div>
+      </div>
+
+      <div class="owner-notice">
+        <strong>Static-Site Transparency:</strong> This website uses pure HTML/CSS/JavaScript with <code>localStorage</code>—there is no cloud database or server authentication. Changes made here are saved only in <em>this browser</em>. To publish updates publicly on GitHub Pages, click <strong>Download Updated index.html</strong> and replace <code>index.html</code> in your repository. Host large datasets/reports on GitHub or Google Drive and paste their public URLs.
+      </div>
+
+      <div id="ownerProjectList"></div>
+    </section>
+
+    <!-- 1. HOME -->
+    <section id="home" class="hero">
+      <div>
+        <p class="section-eyebrow">Data Analytics &bull; Business Intelligence &bull; Supply Chain &amp; Retail</p>
+        <h1>Turning Data Into Business Decisions.</h1>
+        <p class="hero-intro">
+          I am <strong>Mukesh Karn</strong>, a B.Sc. Data Science student at B.K. Birla College, Kalyan, Maharashtra, with hands-on store operations auditing experience at Flipkart Minutes. I focus on structured data cleaning, SQL analysis, Excel and Power BI reporting, and clear business case studies.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <a href="https://github.com/Mukeshkarn-DS" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+          <a href="https://www.linkedin.com/in/mukesh-karn-01-136kumar/" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+          <a id="heroResumeLink" href="#contact" class="btn">Resume</a>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div id="statProjects" class="stat-num">0</div>
+            <div class="stat-label">Published Projects</div>
+          </div>
+          <div class="stat-box">
+            <div id="statDashboards" class="stat-num">0</div>
+            <div class="stat-label">Dashboards</div>
+          </div>
+          <div class="stat-box">
+            <div id="statDatasets" class="stat-num">0</div>
+            <div class="stat-label">Documented Datasets</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Profile quick facts">
+        <h2>Profile Summary</h2>
+        <ul class="meta-list">
+          <li><span class="meta-k">Location</span><span class="meta-v">Kalyan, Maharashtra, India</span></li>
+          <li><span class="meta-k">Education</span><span class="meta-v">B.Sc. Data Science</span></li>
+          <li><span class="meta-k">Experience</span><span class="meta-v">Store Operations Auditor, Flipkart Minutes</span></li>
+          <li><span class="meta-k">Target Roles</span><span class="meta-v">Data / BI / MIS / Supply Chain Analyst</span></li>
+          <li><span class="meta-k">Email</span><span id="heroEmailText" class="meta-v">Set via Manage Portfolio</span></li>
+          <li><span class="meta-k">Phone</span><span id="heroPhoneText" class="meta-v">Set via Manage Portfolio</span></li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- 2. ABOUT ME -->
+    <section id="about" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">02 / Background</p>
+          <h2 class="section-title">About Me</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:16px;">Analytical Focus</h3>
+          <p style="margin:0;color:var(--text-secondary);font-size:14px;">
+            I am pursuing a <strong>B.Sc. in Data Science</strong> at <strong>B.K. Birla College, Kalyan, Maharashtra, India</strong>. My goal is to translate raw operational, retail, and e-commerce datasets into accurate tables, readable dashboards, and practical recommendations that business teams can verify and act upon.
+          </p>
+          <p style="margin:12px 0 0;color:var(--text-secondary);font-size:14px;">
+            Alongside academic study, my work as a <strong>Store Operations Auditor at Flipkart Minutes</strong> gave me ground-level exposure to inventory accuracy, product condition checks, expiry auditing, and day-to-day store operations—perspective I apply directly when framing supply chain and retail analytics questions.
+          </p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 10px;font-size:16px;">Target Positions</h3>
+          <div class="tag-row" style="margin-bottom:14px;">
+            <span class="badge badge-teal">Data Analyst</span>
+            <span class="badge badge-teal">Junior Data Analyst</span>
+            <span class="badge badge-blue">Business Analyst</span>
+            <span class="badge badge-blue">MIS Analyst</span>
+            <span class="badge">Operations Analyst</span>
+            <span class="badge">Supply Chain Analyst</span>
+            <span class="badge">Junior Data Scientist</span>
+          </div>
+          <p style="margin:0;font-size:13px;color:var(--text-muted);">
+            Every published project on this site is entered manually after completion—including dataset source, licence, methodology, limitations, and reproducible links.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROJECTS -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">03 / Portfolio</p>
+          <h2 class="section-title">Projects</h2>
+          <p class="section-desc">Search and filter completed data analysis, BI, and data science projects. Click any project to read the full 16-section case study.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input id="projectSearch" type="search" class="input search-input" placeholder="Search projects by title, domain, or tool..." aria-label="Search projects" />
+        <select id="projectCategoryFilter" class="select" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+        </select>
+        <select id="projectToolFilter" class="select" aria-label="Filter by tool">
+          <option value="all">All Tools</option>
+        </select>
+      </div>
+
+      <div id="projectsGrid" class="grid-3"></div>
+    </section>
+
+    <!-- 4. DASHBOARDS -->
+    <section id="dashboards" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">04 / Visual Reporting</p>
+          <h2 class="section-title">Dashboard Gallery</h2>
+          <p class="section-desc">Interactive Power BI, Tableau Public, and Excel dashboard previews with key KPIs and downloadable reports.</p>
+        </div>
+      </div>
+      <div id="dashboardsGrid" class="grid-2"></div>
+    </section>
+
+    <!-- 5. DATASETS -->
+    <section id="datasets" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">05 / Data Provenance</p>
+          <h2 class="section-title">Dataset Library</h2>
+          <p class="section-desc">Datasets used across published work, with explicit source, licence, and file type tracking. Private datasets are never exposed for public download.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input id="datasetSearch" type="search" class="input search-input" placeholder="Search datasets by title, source, licence, or project..." aria-label="Search datasets" />
+        <select id="datasetCategoryFilter" class="select" aria-label="Filter datasets by category">
+          <option value="all">All Categories</option>
+        </select>
+        <select id="datasetTypeFilter" class="select" aria-label="Filter datasets by file type">
+          <option value="all">All File Types</option>
+          <option value="CSV">CSV</option>
+          <option value="XLSX">XLSX / XLS</option>
+          <option value="JSON">JSON</option>
+          <option value="TXT">TXT</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dataset Title</th>
+              <th>Category</th>
+              <th>Source &amp; Licence</th>
+              <th>File Type</th>
+              <th>Associated Project</th>
+              <th>Access / Download</th>
+            </tr>
+          </thead>
+          <tbody id="datasetLibraryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. CASE STUDIES -->
+    <section id="case-studies" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">06 / Deep Dives</p>
+          <h2 class="section-title">Case Studies</h2>
+          <p class="section-desc">Structured 16-section walkthroughs covering problem definition, data cleaning, EDA, implementation, findings, recommendations, and limitations.</p>
+        </div>
+      </div>
+      <div id="caseStudiesList" class="grid-2"></div>
+    </section>
+
+    <!-- 7. TECHNICAL SKILLS -->
+    <section id="skills" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">07 / Capabilities</p>
+          <h2 class="section-title">Technical Skills &amp; Analytical Interests</h2>
+          <p class="section-desc">Core tools, analytical foundations, and business domains.</p>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:15px;">Databases &amp; SQL</h3>
+          <p style="margin:0;font-size:13px;color:var(--text-secondary);">SQL and Database Management — querying relational tables, aggregations, joins, CTEs, and structured data preparation.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:15px;">Python Ecosystem</h3>
+          <p style="margin:0;font-size:13px;color:var(--text-secondary);">Python, Pandas, and NumPy for data cleaning, exploratory data analysis, and reproducible analytical scripts.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:15px;">BI &amp; Visualization</h3>
+          <p style="margin:0;font-size:13px;color:var(--text-secondary);">Microsoft Excel, Power BI, Data Visualization, and Business Intelligence dashboard design.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:15px;">Statistics &amp; Domains</h3>
+          <p style="margin:0;font-size:13px;color:var(--text-secondary);">Statistics, Supply Chain Analytics, and Retail &amp; E-commerce Analytics grounded in store operations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. EXPERIENCE & EDUCATION -->
+    <section id="experience" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">08 / Track Record</p>
+          <h2 class="section-title">Experience &amp; Education</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="badge badge-teal">Practical Experience</span>
+          <h3 style="margin:10px 0 4px;font-size:17px;">Store Operations Auditor</h3>
+          <div style="font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:10px;">Flipkart Minutes</div>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--text-secondary);display:grid;gap:6px;">
+            <li>Conducted inventory auditing to verify stock records against physical store availability.</li>
+            <li>Inspected product condition and performed expiry auditing to maintain quality standards.</li>
+            <li>Supported day-to-day store operations and operational compliance checks.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-blue">Education</span>
+          <h3 style="margin:10px 0 4px;font-size:17px;">B.Sc. Data Science</h3>
+          <div style="font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:10px;">B.K. Birla College, Kalyan, Maharashtra, India</div>
+          <p style="margin:0;font-size:13.5px;color:var(--text-secondary);">
+            Undergraduate coursework in statistics, database management, Python programming, data analysis, and business intelligence.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT -->
+    <section id="contact" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">09 / Get In Touch</p>
+          <h2 class="section-title">Contact</h2>
+          <p class="section-desc">Available for entry-level Data Analyst, Business Analyst, MIS, Operations, Supply Chain, and Junior Data Scientist opportunities.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 12px;font-size:16px;">Direct Links</h3>
+          <ul class="meta-list">
+            <li>
+              <span class="meta-k">GitHub</span>
+              <span class="meta-v"><a href="https://github.com/Mukeshkarn-DS" target="_blank" rel="noopener noreferrer">github.com/Mukeshkarn-DS</a></span>
+            </li>
+            <li>
+              <span class="meta-k">LinkedIn</span>
+              <span class="meta-v"><a href="https://www.linkedin.com/in/mukesh-karn-01-136kumar/" target="_blank" rel="noopener noreferrer">linkedin.com/in/mukesh-karn-01-136kumar</a></span>
+            </li>
+            <li>
+              <span class="meta-k">Email</span>
+              <span id="contactEmailCell" class="meta-v">Not configured yet</span>
+            </li>
+            <li>
+              <span class="meta-k">Phone</span>
+              <span id="contactPhoneCell" class="meta-v">Not configured yet</span>
+            </li>
+            <li>
+              <span class="meta-k">Resume</span>
+              <span id="contactResumeCell" class="meta-v">Add link in Manage Portfolio</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px;font-size:16px;">Prepare a Message</h3>
+          <form id="contactForm" style="display:grid;gap:10px;">
+            <div class="field">
+              <label for="cSender">Your Name / Company</label>
+              <input id="cSender" type="text" class="input" required placeholder="e.g., Hiring Manager — Analytics Team" />
+            </div>
+            <div class="field">
+              <label for="cMessage">Message</label>
+              <textarea id="cMessage" rows="3" class="textarea" required placeholder="Share role details, interview schedule, or feedback..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Copy Formatted Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; <span id="footerYear">2026</span> Mukesh Karn &middot; Kalyan, Maharashtra, India</div>
+      <div class="footer-links">
+        <a href="https://github.com/Mukeshkarn-DS" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/mukesh-karn-01-136kumar/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button id="managePortfolioBtn" type="button" class="btn btn-sm" title="Open local project editor (Ctrl+Shift+U)">Manage Portfolio</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INDEPENDENT 16-SECTION CASE STUDY PAGE MODAL -->
+  <div id="caseStudyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="csModalTitle">
+    <div class="modal-box">
+      <div class="modal-header no-print">
+        <div>
+          <div id="csModalMeta" class="cs-num"></div>
+          <h2 id="csModalTitle" style="margin:2px 0 0;font-family:var(--font-serif);font-size:21px;"></h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnCopyCaseLink" type="button" class="btn btn-sm">Copy Link</button>
+          <button id="btnPrintCase" type="button" class="btn btn-sm">Print / PDF</button>
+          <button id="btnCloseCase" type="button" class="btn btn-primary btn-sm">Close</button>
+        </div>
+      </div>
+      <div id="caseStudyBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MANUAL PROJECT EDITOR MODAL -->
+  <div id="editorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2 id="editorModalTitle" style="margin:0;font-family:var(--font-serif);font-size:20px;">Add Project Manually</h2>
+          <div style="font-size:12px;color:var(--text-muted);">Enter only verified, real project details. Save as Draft until ready to publish.</div>
+        </div>
+        <button id="btnCloseEditor" type="button" class="btn btn-sm">Close</button>
+      </div>
+
+      <form id="projectEditorForm" class="modal-body">
+        <!-- A. Project Information -->
+        <fieldset class="form-fieldset">
+          <legend>1. Project Information</legend>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="pTitle">Project Title *</label>
+              <input id="pTitle" type="text" class="input" required placeholder="e.g., Retail Expiry & Inventory Audit Analysis" />
+            </div>
+            <div class="field">
+              <label for="pCategory">Project Category *</label>
+              <select id="pCategory" class="select">
+                <option value="Data Analytics">Data Analytics</option>
+                <option value="Business Intelligence">Business Intelligence</option>
+                <option value="Supply Chain Analytics">Supply Chain Analytics</option>
+                <option value="Retail & E-commerce">Retail &amp; E-commerce</option>
+                <option value="Data Science & ML">Data Science &amp; ML</option>
+                <option value="Operations & MIS">Operations &amp; MIS</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pDomain">Business Domain *</label>
+              <input id="pDomain" type="text" class="input" required placeholder="e.g., Quick Commerce / Supply Chain" />
+            </div>
+            <div class="field">
+              <label for="pDate">Project Date *</label>
+              <input id="pDate" type="text" class="input" required placeholder="e.g., Dec 2026" />
+            </div>
+            <div class="field">
+              <label for="pStatus">Status</label>
+              <select id="pStatus" class="select">
+                <option value="draft">Draft (Hidden from Public)</option>
+                <option value="published">Published (Visible on Portfolio)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pVersion">Version</label>
+              <input id="pVersion" type="text" class="input" placeholder="v1.0" value="v1.0" />
+            </div>
+            <div class="field">
+              <label for="pTools">Tools &amp; Technologies (comma-separated) *</label>
+              <input id="pTools" type="text" class="input" required placeholder="SQL, Python, Pandas, Power BI, Excel" />
+            </div>
+            <div class="field full">
+              <label for="pShortDesc">Short Description *</label>
+              <textarea id="pShortDesc" rows="2" class="textarea" required placeholder="Concise 1–2 sentence overview for the project card."></textarea>
+            </div>
+            <div class="field full">
+              <label for="pGithubUrl">GitHub Repository URL</label>
+              <input id="pGithubUrl" type="url" class="input" placeholder="https://github.com/Mukeshkarn-DS/project-name" />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- B. Dataset Management -->
+        <fieldset class="form-fieldset">
+          <legend>2. Dataset Management (CSV, XLSX, XLS, JSON, TXT)</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pDatasetFile">Select Dataset File (CSV preview up to 2 MB)</label>
+              <input id="pDatasetFile" type="file" accept=".csv,.xlsx,.xls,.json,.txt" class="input" />
+              <span id="pDatasetFileStatus" class="hint">Supported: CSV (auto-preview), XLSX, XLS, JSON, TXT.</span>
+            </div>
+            <div class="field">
+              <label for="pDatasetType">Dataset File Type</label>
+              <select id="pDatasetType" class="select">
+                <option value="CSV">CSV</option>
+                <option value="XLSX">XLSX</option>
+                <option value="XLS">XLS</option>
+                <option value="JSON">JSON</option>
+                <option value="TXT">TXT</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pDatasetName">Dataset Name</label>
+              <input id="pDatasetName" type="text" class="input" placeholder="e.g., store_inventory_sample.csv" />
+            </div>
+            <div class="field">
+              <label for="pDatasetSize">Dataset Size</label>
+              <input id="pDatasetSize" type="text" class="input" placeholder="e.g., 1.4 MB" />
+            </div>
+            <div class="field">
+              <label for="pDatasetShape">Row &amp; Column Information</label>
+              <input id="pDatasetShape" type="text" class="input" placeholder="e.g., 12,450 rows x 14 columns" />
+            </div>
+            <div class="field">
+              <label for="pDatasetSource">Dataset Source</label>
+              <input id="pDatasetSource" type="text" class="input" placeholder="e.g., Kaggle / Public Government Portal" />
+            </div>
+            <div class="field">
+              <label for="pDatasetLicence">Dataset Licence</label>
+              <input id="pDatasetLicence" type="text" class="input" placeholder="e.g., CC BY 4.0 / Public Domain / Private" />
+            </div>
+            <div class="field">
+              <label for="pDatasetPublic">Public Download Permission</label>
+              <select id="pDatasetPublic" class="select">
+                <option value="false">Private / Restricted (No public download)</option>
+                <option value="true">Public Download Allowed</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="pDatasetUrl">Public Download Link (GitHub / Google Drive — only shown if Public)</label>
+              <input id="pDatasetUrl" type="url" class="input" placeholder="https://drive.google.com/... or https://github.com/..." />
+            </div>
+            <div class="field full">
+              <label for="pDatasetDesc">Dataset Description</label>
+              <textarea id="pDatasetDesc" rows="2" class="textarea" placeholder="Describe tables, grain, time span, and key columns."></textarea>
+            </div>
+          </div>
+          <div id="editorCsvPreviewBox" style="margin-top:10px;display:none;"></div>
+        </fieldset>
+
+        <!-- C. Dashboard Management -->
+        <fieldset class="form-fieldset">
+          <legend>3. Dashboard Management</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pDashImgFile">Upload Dashboard Screenshot (PNG / JPG, max 5 MB)</label>
+              <input id="pDashImgFile" type="file" accept="image/png,image/jpeg,image/webp" class="input" />
+              <span class="hint">Automatically compressed for fast static hosting.</span>
+            </div>
+            <div class="field">
+              <label for="pDashKpis">Key KPIs (comma-separated)</label>
+              <input id="pDashKpis" type="text" class="input" placeholder="e.g., On-Time SLA %, Stockout Rate, Net Margin" />
+            </div>
+            <div class="field">
+              <label for="pPowerBiUrl">Power BI Dashboard Link</label>
+              <input id="pPowerBiUrl" type="url" class="input" placeholder="https://app.powerbi.com/view?r=..." />
+            </div>
+            <div class="field">
+              <label for="pTableauUrl">Tableau Public Link</label>
+              <input id="pTableauUrl" type="url" class="input" placeholder="https://public.tableau.com/..." />
+            </div>
+            <div class="field">
+              <label for="pExcelUrl">Excel Dashboard Link</label>
+              <input id="pExcelUrl" type="url" class="input" placeholder="https://drive.google.com/... or GitHub link" />
+            </div>
+            <div class="field">
+              <label for="pPdfReportUrl">PDF Report Link</label>
+              <input id="pPdfReportUrl" type="url" class="input" placeholder="https://drive.google.com/.../report.pdf" />
+            </div>
+            <div class="field">
+              <label for="pDashEmbed">Allow Interactive Embed on Page (Power BI / Tableau)</label>
+              <select id="pDashEmbed" class="select">
+                <option value="false">No (Show screenshot &amp; external link)</option>
+                <option value="true">Yes (Embed public Power BI / Tableau URL)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="pDashDesc">Dashboard Description</label>
+              <textarea id="pDashDesc" rows="2" class="textarea" placeholder="Explain what decision-makers can inspect in this dashboard."></textarea>
+            </div>
+          </div>
+          <div id="editorImgPreviewWrap" style="margin-top:10px;display:none;">
+            <img id="editorImgPreview" src="" alt="Dashboard screenshot preview" style="max-height:180px;border-radius:6px;border:1px solid var(--border);" />
+            <button id="btnClearImg" type="button" class="btn btn-sm" style="margin-top:6px;">Remove Screenshot</button>
+          </div>
+        </fieldset>
+
+        <!-- D. Technical Documentation -->
+        <fieldset class="form-fieldset">
+          <legend>4. Technical Documentation Links &amp; Code</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pPythonUrl">Python Script Link</label>
+              <input id="pPythonUrl" type="url" class="input" placeholder="https://github.com/..." />
+            </div>
+            <div class="field">
+              <label for="pNotebookUrl">Jupyter Notebook / Colab Link</label>
+              <input id="pNotebookUrl" type="url" class="input" placeholder="https://colab.research.google.com/... or GitHub .ipynb" />
+            </div>
+            <div class="field">
+              <label for="pSqlUrl">SQL Queries Link</label>
+              <input id="pSqlUrl" type="url" class="input" placeholder="https://github.com/.../queries.sql" />
+            </div>
+            <div class="field">
+              <label for="pDaxUrl">DAX Measures Link</label>
+              <input id="pDaxUrl" type="url" class="input" placeholder="https://github.com/.../dax_measures.md" />
+            </div>
+            <div class="field">
+              <label for="pDocsUrl">Project Documentation Link</label>
+              <input id="pDocsUrl" type="url" class="input" placeholder="https://github.com/.../README.md" />
+            </div>
+            <div class="field">
+              <label for="pResearchUrl">Research Report Link</label>
+              <input id="pResearchUrl" type="url" class="input" placeholder="https://drive.google.com/.../report.pdf" />
+            </div>
+            <div class="field full">
+              <label for="pCodeSample">SQL / Python / DAX Implementation Snippet (optional)</label>
+              <textarea id="pCodeSample" rows="4" class="textarea" style="font-family:var(--font-mono);font-size:12px;" placeholder="Paste key SQL query, Pandas cleaning logic, or DAX formula..."></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- E. Business Insights & Case Study Fields -->
+        <fieldset class="form-fieldset">
+          <legend>5. Business Insights &amp; Case Study Sections (All Manual)</legend>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="pProblem">Business Problem Statement</label>
+              <textarea id="pProblem" rows="2" class="textarea"></textarea>
+            </div>
+            <div class="field full">
+              <label for="pObjectives">Project Objectives (one per line)</label>
+              <textarea id="pObjectives" rows="2" class="textarea"></textarea>
+            </div>
+            <div class="field full">
+              <label for="pCleaning">Data Cleaning &amp; Preparation Methodology</label>
+              <textarea id="pCleaning" rows="2" class="textarea"></textarea>
+            </div>
+            <div class="field full">
+              <label for="pEda">Exploratory Data Analysis (EDA)</label>
+              <textarea id="pEda" rows="2" class="textarea"></textarea>
+            </div>
+            <div class="field full">
+              <label for="pApproach">Analytical Approach &amp; Implementation Notes</label>
+              <textarea id="pApproach" rows="2" class="textarea"></textarea>
+            </div>
+            <div class="field full">
+              <label for="pFindings">Key Findings (one per line)</label>
+              <textarea id="pFindings" rows="3" class="textarea"></textarea>
+            </div>
+            <div class="field full">
+              <label for="pInsights">Business Insights (one per line)</label>
+              <textarea id="pInsights" rows="2" class="textarea"></textarea>
+            </div>
+            <div class="field full">
+              <label for="pRecommendations">Business Recommendations (one per line)</label>
+              <textarea id="pRecommendations" rows="2" class="textarea"></textarea>
+            </div>
+            <div class="field full">
+              <label for="pLimitations">Limitations</label>
+              <textarea id="pLimitations" rows="2" class="textarea"></textarea>
+            </div>
+            <div class="field full">
+              <label for="pConclusion">Conclusion</label>
+              <textarea id="pConclusion" rows="2" class="textarea"></textarea>
+            </div>
+            <div class="field full">
+              <label for="pFuture">Future Improvements</label>
+              <textarea id="pFuture" rows="2" class="textarea"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+          <button id="btnCancelEditor" type="button" class="btn">Cancel</button>
+          <button id="btnSaveAsDraft" type="button" class="btn">Save as Draft</button>
+          <button type="submit" class="btn btn-accent">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PROFILE CONTACT & RESUME SETTINGS MODAL -->
+  <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-box narrow">
+      <div class="modal-header">
+        <h2 id="profileModalTitle" style="margin:0;font-family:var(--font-serif);font-size:19px;">Contact &amp; Resume Settings</h2>
+        <button id="btnCloseProfile" type="button" class="btn btn-sm">Close</button>
+      </div>
+      <form id="profileForm" class="modal-body" style="display:grid;gap:12px;">
+        <div class="field">
+          <label for="profEmail">Your Email Address</label>
+          <input id="profEmail" type="email" class="input" placeholder="e.g., mukesh.karn@example.com" />
+        </div>
+        <div class="field">
+          <label for="profPhone">Your Phone Number</label>
+          <input id="profPhone" type="tel" class="input" placeholder="e.g., +91 98XXXXXXXX" />
+        </div>
+        <div class="field">
+          <label for="profResume">Resume Download URL (Google Drive / GitHub PDF)</label>
+          <input id="profResume" type="url" class="input" placeholder="https://drive.google.com/file/d/..." />
+        </div>
+        <p class="hint" style="margin:0;">After saving, click <strong>Download Updated index.html</strong> in the Owner Workspace to bake your contact details into the live file.</p>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button id="btnCancelProfile" type="button" class="btn btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-accent btn-sm">Save Contact Info</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- IN-PAGE DELETE CONFIRMATION MODAL (No blocked confirm()) -->
+  <div id="confirmDeleteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmDeleteTitle">
+    <div class="modal-box narrow">
+      <div class="modal-header">
+        <h2 id="confirmDeleteTitle" style="margin:0;font-family:var(--font-serif);font-size:18px;">Confirm Delete</h2>
+      </div>
+      <div class="modal-body" style="display:grid;gap:16px;">
+        <p id="confirmDeleteText" style="margin:0;font-size:14px;color:var(--text-secondary);"></p>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button id="btnCancelDelete" type="button" class="btn btn-sm">Cancel</button>
+          <button id="btnConfirmDelete" type="button" class="btn btn-danger btn-sm">Delete Project</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Embedded Static Data Store (updated cleanly on HTML export) -->
+  <script id="portfolio-data" type="application/json">
+  {
+    "profile": {
+      "email": "",
+      "phone": "",
+      "resumeUrl": ""
+    },
+    "projects": []
+  }
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'mk_portfolio_v2_store';
+      const $ = (id) => document.getElementById(id);
+
+      function loadEmbeddedData() {
+        try {
+          const el = $('portfolio-data');
+          if (el && el.textContent.trim()) {
+            const parsed = JSON.parse(el.textContent);
+            return {
+              profile: Object.assign({ email: '', phone: '', resumeUrl: '' }, parsed.profile || {}),
+              projects: Array.isArray(parsed.projects) ? parsed.projects : []
+            };
+          }
+        } catch (e) { /* fallback to empty */ }
+        return { profile: { email: '', phone: '', resumeUrl: '' }, projects: [] };
+      }
+
+      function loadStore() {
+        const embedded = loadEmbeddedData();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const local = JSON.parse(raw);
+            if (local && Array.isArray(local.projects)) {
+              return {
+                profile: Object.assign({ email: '', phone: '', resumeUrl: '' }, local.profile || embedded.profile),
+                projects: local.projects
+              };
+            }
+          }
+        } catch (e) { /* storage disabled */ }
+        return embedded;
+      }
+
+      const store = loadStore();
+      let editingId = null;
+      let pendingDeleteId = null;
+      let pendingImageData = '';
+      let pendingCsvPreview = null;
+      let activeCaseId = null;
+      let toastTimer = null;
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        } catch (e) {
+          notify('Saved in this tab (browser storage full — export JSON or Download index.html).');
+        }
+      }
+
+      function esc(val) {
+        return String(val == null ? '' : val).replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
+      function safeUrl(url) {
+        const s = String(url || '').trim();
+        return /^https?:\/\//i.test(s) ? s : '';
+      }
+
+      function linesToArray(text) {
+        return String(text || '').split('\n').map((l) => l.trim()).filter(Boolean);
+      }
+
+      function notify(msg) {
+        const el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+      }
+
+      function copyText(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => notify(msg || 'Copied.')).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); notify(msg || 'Copied.'); }
+        catch (e) { notify('Could not copy automatically.'); }
+        document.body.removeChild(ta);
+      }
+
+      // CSV Parser for client-side preview
+      function parseCsv(text, maxRows) {
+        const lines = String(text || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter((l) => l.trim() !== '');
+        if (!lines.length) return { headers: [], rows: [], totalRows: 0, totalCols: 0 };
+        const splitRow = (line) => {
+          const out = [];
+          let cur = '', inQ = false;
+          for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"') {
+              if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+              else inQ = !inQ;
+            } else if (ch === ',' && !inQ) {
+              out.push(cur.trim());
+              cur = '';
+            } else {
+              cur += ch;
+            }
+          }
+          out.push(cur.trim());
+          return out;
+        };
+        const fullHeaders = splitRow(lines[0]);
+        const headers = fullHeaders.slice(0, 12);
+        const bodyLines = lines.slice(1);
+        const rows = bodyLines.slice(0, maxRows || 6).map((l) => splitRow(l).slice(0, headers.length));
+        return { headers, rows, totalRows: bodyLines.length, totalCols: fullHeaders.length };
+      }
+
+      // Compress uploaded dashboard PNG/JPG for lightweight static storage
+      function compressImage(file) {
+        return new Promise((resolve, reject) => {
+          if (file.size > 5 * 1024 * 1024) {
+            reject(new Error('Please choose an image smaller than 5 MB.'));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Could not read image file.'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Invalid image file.'));
+            img.onload = () => {
+              const maxW = 1280;
+              const scale = img.width > maxW ? maxW / img.width : 1;
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL('image/jpeg', 0.82));
+            };
+            img.src = String(reader.result || '');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function renderCsvTableHtml(preview) {
+        if (!preview || !preview.headers || !preview.headers.length) return '';
+        return `
+          <div class="table-wrap" style="margin-top:8px;">
+            <table>
+              <thead><tr>${preview.headers.map((h) => `<th style="font-family:var(--font-mono);font-size:11px;">${esc(h)}</th>`).join('')}</tr></thead>
+              <tbody>${(preview.rows || []).map((r) => `<tr>${r.map((c) => `<td style="font-family:var(--font-mono);font-size:11px;white-space:nowrap;">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      // -------------------- RENDER PROFILE & CONTACT --------------------
+      function renderProfile() {
+        const email = String(store.profile.email || '').trim();
+        const phone = String(store.profile.phone || '').trim();
+        const resume = safeUrl(store.profile.resumeUrl);
+
+        $('heroEmailText').innerHTML = email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '<span style="color:var(--text-muted);font-weight:400;">Add via Manage Portfolio</span>';
+        $('heroPhoneText').innerHTML = phone ? `<a href="tel:${esc(phone.replace(/\s+/g, ''))}">${esc(phone)}</a>` : '<span style="color:var(--text-muted);font-weight:400;">Add via Manage Portfolio</span>';
+
+        $('contactEmailCell').innerHTML = email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '<span style="color:var(--text-muted);font-weight:400;">Add in Manage Portfolio</span>';
+        $('contactPhoneCell').innerHTML = phone ? `<a href="tel:${esc(phone.replace(/\s+/g, ''))}">${esc(phone)}</a>` : '<span style="color:var(--text-muted);font-weight:400;">Add in Manage Portfolio</span>';
+
+        const heroResume = $('heroResumeLink');
+        if (resume) {
+          heroResume.href = resume;
+          heroResume.target = '_blank';
+          heroResume.rel = 'noopener noreferrer';
+          heroResume.textContent = 'Download Resume';
+          $('contactResumeCell').innerHTML = `<a href="${esc(resume)}" target="_blank" rel="noopener noreferrer">Download Resume (PDF)</a>`;
+        } else {
+          heroResume.href = '#contact';
+          heroResume.removeAttribute('target');
+          heroResume.textContent = 'Resume';
+          $('contactResumeCell').innerHTML = '<span style="color:var(--text-muted);font-weight:400;">Add link in Manage Portfolio</span>';
+        }
+      }
+
+      // -------------------- RENDER ALL SECTIONS --------------------
+      function getPublished() {
+        return store.projects.filter((p) => p.status === 'published');
+      }
+
+      function populateDynamicFilters() {
+        const pub = getPublished();
+        const cats = Array.from(new Set(pub.map((p) => p.category).filter(Boolean))).sort();
+        const tools = Array.from(new Set(pub.flatMap((p) => p.tools || []).filter(Boolean))).sort();
+
+        const pCat = $('projectCategoryFilter');
+        const curPCat = pCat.value;
+        pCat.innerHTML = '<option value="all">All Categories</option>' + cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        pCat.value = cats.includes(curPCat) ? curPCat : 'all';
+
+        const pTool = $('projectToolFilter');
+        const curPTool = pTool.value;
+        pTool.innerHTML = '<option value="all">All Tools</option>' + tools.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+        pTool.value = tools.includes(curPTool) ? curPTool : 'all';
+
+        const dCat = $('datasetCategoryFilter');
+        const curDCat = dCat.value;
+        dCat.innerHTML = '<option value="all">All Categories</option>' + cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        dCat.value = cats.includes(curDCat) ? curDCat : 'all';
+      }
+
+      function renderProjects() {
+        const pub = getPublished();
+        const q = $('projectSearch').value.trim().toLowerCase();
+        const cat = $('projectCategoryFilter').value;
+        const tool = $('projectToolFilter').value;
+
+        const list = pub.filter((p) => {
+          const catOk = cat === 'all' || p.category === cat;
+          const toolOk = tool === 'all' || (p.tools || []).includes(tool);
+          const text = [p.title, p.domain, p.category, p.shortDesc, (p.tools || []).join(' ')].join(' ').toLowerCase();
+          const qOk = !q || text.includes(q);
+          return catOk && toolOk && qOk;
+        });
+
+        const grid = $('projectsGrid');
+        if (!pub.length) {
+          grid.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1;">
+              <strong>No projects published yet.</strong>
+              Real completed projects will appear here as they are added and verified. Visit <a href="https://github.com/Mukeshkarn-DS" target="_blank" rel="noopener noreferrer">github.com/Mukeshkarn-DS</a> or use <em>Manage Portfolio</em> in the footer to add your first project.
+            </div>`;
+          return;
+        }
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><strong>No matching projects found.</strong>Try clearing the search or filter selections.</div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map((p) => `
+          <article class="card project-card">
+            <div>
+              ${p.dashboardImg ? `<img src="${p.dashboardImg}" alt="${esc(p.title)} preview" class="project-thumb" />` : ''}
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:${p.dashboardImg ? '12px' : '0'};">
+                <span class="badge badge-teal">${esc(p.category || 'Analytics')}</span>
+                <span style="font-size:11px;font-family:var(--font-mono);color:var(--text-muted);">${esc(p.date || '')}${p.version ? ' &middot; ' + esc(p.version) : ''}</span>
+              </div>
+              <h3 class="project-title">${esc(p.title)}</h3>
+              <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">${esc(p.domain || '')}</div>
+              <p style="margin:0 0 12px;font-size:13.5px;color:var(--text-secondary);">${esc(p.shortDesc || '')}</p>
+              <div class="tag-row">
+                ${(p.tools || []).map((t) => `<span class="badge">${esc(t)}</span>`).join('')}
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border);">
+              <button type="button" data-open-case="${esc(p.id)}" class="btn btn-primary btn-sm">Open Case Study</button>
+              ${safeUrl(p.githubUrl) ? `<a href="${esc(safeUrl(p.githubUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub</a>` : ''}
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function renderDashboards() {
+        const pub = getPublished().filter((p) =>
+          p.dashboardImg || safeUrl(p.powerBiUrl) || safeUrl(p.tableauUrl) || safeUrl(p.excelUrl) || safeUrl(p.pdfReportUrl)
+        );
+        const grid = $('dashboardsGrid');
+        if (!pub.length) {
+          grid.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1;">
+              <strong>No dashboards published yet.</strong>
+              Dashboards added with screenshots, Power BI/Tableau Public links, or PDF reports will showcase here automatically.
+            </div>`;
+          return;
+        }
+        grid.innerHTML = pub.map((p) => {
+          const liveUrl = safeUrl(p.powerBiUrl) || safeUrl(p.tableauUrl) || safeUrl(p.excelUrl);
+          const pdfUrl = safeUrl(p.pdfReportUrl);
+          const kpis = (p.dashKpis || []).filter(Boolean);
+          return `
+            <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+              <div>
+                ${p.dashboardImg ? `<img src="${p.dashboardImg}" alt="${esc(p.title)} dashboard screenshot" class="project-thumb" style="height:220px;" />` : ''}
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:${p.dashboardImg ? '12px' : '0'};">
+                  <span class="badge badge-blue">${esc(p.domain || p.category)}</span>
+                  <span style="font-size:11px;color:var(--text-muted);">${esc(p.date || '')}</span>
+                </div>
+                <h3 class="project-title">${esc(p.title)}</h3>
+                <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-secondary);">${esc(p.dashDesc || p.shortDesc)}</p>
+                ${kpis.length ? `<div style="margin-bottom:10px;"><div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:4px;">KEY KPIS</div><div class="tag-row">${kpis.map((k) => `<span class="badge badge-teal">${esc(k)}</span>`).join('')}</div></div>` : ''}
+                <div class="tag-row">${(p.tools || []).map((t) => `<span class="badge">${esc(t)}</span>`).join('')}</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border);">
+                ${liveUrl ? `<a href="${esc(liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Interactive Dashboard</a>` : ''}
+                ${pdfUrl ? `<a href="${esc(pdfUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Download Report (PDF)</a>` : ''}
+                <button type="button" data-open-case="${esc(p.id)}" class="btn btn-sm">Full Case Study</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderDatasets() {
+        const pub = getPublished().filter((p) => p.datasetName && p.datasetName.trim());
+        const q = $('datasetSearch').value.trim().toLowerCase();
+        const cat = $('datasetCategoryFilter').value;
+        const ftype = $('datasetTypeFilter').value;
+
+        const list = pub.filter((p) => {
+          const catOk = cat === 'all' || p.category === cat;
+          const typeOk = ftype === 'all' || (ftype === 'XLSX' ? ['XLSX', 'XLS'].includes(p.datasetType) : p.datasetType === ftype);
+          const text = [p.datasetName, p.datasetDesc, p.datasetSource, p.datasetLicence, p.title].join(' ').toLowerCase();
+          return catOk && typeOk && (!q || text.includes(q));
+        });
+
+        const tbody = $('datasetLibraryBody');
+        if (!list.length) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-muted);">${pub.length ? 'No datasets match your search/filter.' : 'No datasets documented in published projects yet.'}</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = list.map((p) => {
+          const dlUrl = p.datasetPublic && safeUrl(p.datasetUrl) ? safeUrl(p.datasetUrl) : '';
+          return `
+            <tr>
+              <td>
+                <strong style="color:var(--text);">${esc(p.datasetName)}</strong>
+                ${p.datasetDesc ? `<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${esc(p.datasetDesc)}</div>` : ''}
+                ${p.datasetShape || p.datasetSize ? `<div style="font-size:11px;font-family:var(--font-mono);color:var(--text-muted);margin-top:3px;">${esc([p.datasetShape, p.datasetSize].filter(Boolean).join(' · '))}</div>` : ''}
+              </td>
+              <td><span class="badge">${esc(p.category || 'General')}</span></td>
+              <td>
+                <div>${esc(p.datasetSource || 'Not specified')}</div>
+                <div style="font-size:11px;color:var(--text-muted);">Licence: ${esc(p.datasetLicence || 'Unspecified')}</div>
+              </td>
+              <td><span class="badge badge-blue">${esc(p.datasetType || 'CSV')}</span></td>
+              <td><button type="button" data-open-case="${esc(p.id)}" class="btn btn-sm">${esc(p.title)}</button></td>
+              <td>
+                ${dlUrl
+                  ? `<a href="${esc(dlUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Download</a>`
+                  : `<span class="badge badge-private">Private / No Public Link</span>`}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderCaseStudies() {
+        const pub = getPublished();
+        const box = $('caseStudiesList');
+        if (!pub.length) {
+          box.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><strong>No case studies published yet.</strong>Each published project generates an independent 16-section case study page here.</div>`;
+          return;
+        }
+        box.innerHTML = pub.map((p) => `
+          <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;gap:8px;font-size:11px;font-family:var(--font-mono);color:var(--text-muted);">
+                <span>${esc(p.category)} &middot; ${esc(p.domain)}</span>
+                <span>Updated ${esc(p.updatedAt || p.date || '')}</span>
+              </div>
+              <h3 class="project-title">${esc(p.title)}</h3>
+              <p style="margin:0;font-size:13.5px;color:var(--text-secondary);">${esc(p.problem || p.shortDesc)}</p>
+            </div>
+            <div>
+              <button type="button" data-open-case="${esc(p.id)}" class="btn btn-primary btn-sm">Read 16-Section Case Study &rarr;</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function renderOwnerList() {
+        const list = $('ownerProjectList');
+        if (!store.projects.length) {
+          list.innerHTML = `<div class="empty-state" style="background:#fff;">No projects saved yet. Click <strong>+ Add Project</strong> or <strong>Load Draft Template</strong> to begin.</div>`;
+          return;
+        }
+        list.innerHTML = store.projects.map((p) => `
+          <div class="owner-row">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong>${esc(p.title)}</strong>
+                <span class="badge ${p.status === 'published' ? 'badge-teal' : 'badge-warn'}">${p.status === 'published' ? 'Published' : 'Draft'}</span>
+                <span style="font-size:11px;font-family:var(--font-mono);color:var(--text-muted);">${esc(p.version || 'v1.0')} &middot; Updated ${esc(p.updatedAt || p.date || '')}</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${esc(p.category)} &middot; ${esc(p.domain)}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" data-open-case="${esc(p.id)}" class="btn btn-sm">Preview</button>
+              <button type="button" data-edit-id="${esc(p.id)}" class="btn btn-sm">Edit</button>
+              <button type="button" data-toggle-status="${esc(p.id)}" class="btn btn-sm">${p.status === 'published' ? 'Unpublish' : 'Publish'}</button>
+              <button type="button" data-delete-id="${esc(p.id)}" class="btn btn-danger btn-sm">Delete</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderAll() {
+        renderProfile();
+        populateDynamicFilters();
+        const pub = getPublished();
+        $('statProjects').textContent = String(pub.length);
+        $('statDashboards').textContent = String(pub.filter((p) => p.dashboardImg || safeUrl(p.powerBiUrl) || safeUrl(p.tableauUrl) || safeUrl(p.excelUrl) || safeUrl(p.pdfReportUrl)).length);
+        $('statDatasets').textContent = String(pub.filter((p) => p.datasetName && p.datasetName.trim()).length);
+
+        renderProjects();
+        renderDashboards();
+        renderDatasets();
+        renderCaseStudies();
+        renderOwnerList();
+      }
+
+      // -------------------- 16-SECTION CASE STUDY VIEWER --------------------
+      function renderBullets(arr, fallback) {
+        if (!arr || !arr.length) return `<p style="margin:0;color:var(--text-muted);">${esc(fallback)}</p>`;
+        return `<ul style="margin:0;padding-left:20px;display:grid;gap:6px;">${arr.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+      }
+
+      function openCaseStudy(id) {
+        const p = store.projects.find((x) => x.id === id);
+        if (!p) return;
+        activeCaseId = id;
+        $('csModalMeta').textContent = `${p.category || 'Project'} · ${p.domain || ''} · ${p.date || ''} · ${p.version || 'v1.0'} · Last updated ${p.updatedAt || p.date || ''}`;
+        $('csModalTitle').textContent = p.title;
+
+        const embedUrl = p.dashEmbed ? (safeUrl(p.powerBiUrl) || safeUrl(p.tableauUrl)) : '';
+        const docLinks = [
+          { label: 'Python Script', url: safeUrl(p.pythonUrl) },
+          { label: 'Jupyter Notebook', url: safeUrl(p.notebookUrl) },
+          { label: 'SQL Queries', url: safeUrl(p.sqlUrl) },
+          { label: 'DAX Measures', url: safeUrl(p.daxUrl) },
+          { label: 'Project Documentation', url: safeUrl(p.docsUrl) },
+          { label: 'Research Report', url: safeUrl(p.researchUrl) }
+        ].filter((d) => d.url);
+
+        const dashLinks = [
+          { label: 'Power BI Dashboard', url: safeUrl(p.powerBiUrl) },
+          { label: 'Tableau Public', url: safeUrl(p.tableauUrl) },
+          { label: 'Excel Dashboard', url: safeUrl(p.excelUrl) },
+          { label: 'PDF Report', url: safeUrl(p.pdfReportUrl) }
+        ].filter((d) => d.url);
+
+        const publicDatasetUrl = p.datasetPublic ? safeUrl(p.datasetUrl) : '';
+
+        $('caseStudyBody').innerHTML = `
+          <div class="cs-section">
+            <div class="cs-num">01 / Project Overview</div>
+            <h3 class="cs-heading">Project Overview</h3>
+            <p style="margin:0 0 10px;">${esc(p.shortDesc || 'No overview entered.')}</p>
+            <div class="tag-row">${(p.tools || []).map((t) => `<span class="badge">${esc(t)}</span>`).join('')}</div>
+          </div>
+
+          <div class="cs-section">
+            <div class="cs-num">02 / Business Problem</div>
+            <h3 class="cs-heading">Business Problem</h3>
+            <p style="margin:0;">${esc(p.problem || 'Not specified.')}</p>
+          </div>
+
+          <div class="cs-section">
+            <div class="cs-num">03 / Project Objectives</div>
+            <h3 class="cs-heading">Project Objectives</h3>
+            ${renderBullets(p.objectives, 'No objectives listed.')}
+          </div>
+
+          <div class="cs-section">
+            <div class="cs-num">04 / Dataset Description</div>
+            <h3 class="cs-heading">Dataset Description</h3>
+            <p style="margin:0 0 6px;"><strong>${esc(p.datasetName || 'Not specified')}</strong>${p.datasetType ? ' (' + esc(p.datasetType) + ')' : ''}${p.datasetShape ? ' — ' + esc(p.datasetShape) : ''}${p.datasetSize ? ' · ' + esc(p.datasetSize) : ''}</p>
+            <p style="margin:0;color:var(--text-secondary);">${esc(p.datasetDesc || '')}</p>
+            ${renderCsvTableHtml(p.csvPreview)}
+          </div>
+
+          <div class="cs-section">
+            <div class="cs-num">05 / Data Source and Licence</div>
+            <h3 class="cs-heading">Data Source and Licence</h3>
+            <p style="margin:0;"><strong>Source:</strong> ${esc(p.datasetSource || 'Not specified')} &nbsp;|&nbsp; <strong>Licence:</strong> ${esc(p.datasetLicence || 'Not specified')} &nbsp;|&nbsp; <strong>Access:</strong> ${p.datasetPublic ? 'Public Download Permitted' : 'Private / Restricted'}</p>
+          </div>
+
+          <div class="cs-section">
+            <div class="cs-num">06 / Data Cleaning and Preparation</div>
+            <h3 class="cs-heading">Data Cleaning and Preparation</h3>
+            <p style="margin:0;">${esc(p.cleaning || 'Not specified.')}</p>
+          </div>
+
+          <div class="cs-section">
+            <div class="cs-num">07 / Exploratory Data Analysis</div>
+            <h3 class="cs-heading">Exploratory Data Analysis</h3>
+            <p style="margin:0;">${esc(p.eda || 'Not specified.')}</p>
+          </div>
+
+          <div class="cs-section">
+            <div class="cs-num">08 / SQL, Python &amp; Excel Implementation</div>
+            <h3 class="cs-heading">SQL / Python / Excel Implementation</h3>
+            <p style="margin:0;">${esc(p.approach || 'Not specified.')}</p>
+            ${p.codeSample ? `<pre class="code-block"><code>${esc(p.codeSample)}</code></pre>` : ''}
+          </div>
+
+          <div class="cs-section">
+            <div class="cs-num">09 / Dashboard Preview</div>
+            <h3 class="cs-heading">Dashboard Preview</h3>
+            ${p.dashDesc ? `<p style="margin:0 0 10px;">${esc(p.dashDesc)}</p>` : ''}
+            ${(p.dashKpis || []).length ? `<div class="tag-row" style="margin-bottom:10px;">${p.dashKpis.map((k) => `<span class="badge badge-teal">${esc(k)}</span>`).join('')}</div>` : ''}
+            ${p.dashboardImg ? `<img src="${p.dashboardImg}" alt="${esc(p.title)} dashboard" style="border-radius:6px;border:1px solid var(--border);margin-bottom:10px;" />` : ''}
+            ${embedUrl ? `<iframe src="${esc(embedUrl)}" title="${esc(p.title)} interactive dashboard" class="embed-frame" loading="lazy" referrerpolicy="no-referrer"></iframe>` : ''}
+            ${dashLinks.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">${dashLinks.map((d) => `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">${esc(d.label)}</a>`).join('')}</div>` : (!p.dashboardImg ? '<p style="margin:0;color:var(--text-muted);">No dashboard attached yet.</p>' : '')}
+          </div>
+
+          <div class="cs-section">
+            <div class="cs-num">10 / Key Business Findings</div>
+            <h3 class="cs-heading">Key Business Findings &amp; Insights</h3>
+            ${renderBullets(p.findings, 'No key findings entered.')}
+            ${(p.insights || []).length ? `<h4 style="margin:14px 0 6px;font-size:14px;">Business Insights</h4>${renderBullets(p.insights, '')}` : ''}
+          </div>
+
+          <div class="cs-section">
+            <div class="cs-num">11 / Business Recommendations</div>
+            <h3 class="cs-heading">Business Recommendations</h3>
+            ${renderBullets(p.recommendations, 'No recommendations entered.')}
+          </div>
+
+          <div class="cs-section">
+            <div class="cs-num">12 / Limitations</div>
+            <h3 class="cs-heading">Limitations</h3>
+            <p style="margin:0;">${esc(p.limitations || 'Not specified.')}</p>
+          </div>
+
+          <div class="cs-section">
+            <div class="cs-num">13 / Conclusion</div>
+            <h3 class="cs-heading">Conclusion</h3>
+            <p style="margin:0;">${esc(p.conclusion || 'Not specified.')}</p>
+            ${p.future ? `<p style="margin:10px 0 0;color:var(--text-secondary);"><strong>Future Improvements:</strong> ${esc(p.future)}</p>` : ''}
+          </div>
+
+          <div class="cs-section">
+            <div class="cs-num">14 / GitHub Repository</div>
+            <h3 class="cs-heading">GitHub Repository</h3>
+            ${safeUrl(p.githubUrl) ? `<a href="${esc(safeUrl(p.githubUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Repository on GitHub</a>` : '<p style="margin:0;color:var(--text-muted);">Repository link not added yet.</p>'}
+          </div>
+
+          <div class="cs-section">
+            <div class="cs-num">15 / Dataset Download</div>
+            <h3 class="cs-heading">Dataset Download</h3>
+            ${publicDatasetUrl
+              ? `<a href="${esc(publicDatasetUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Download Public Dataset</a>`
+              : `<p style="margin:0;color:var(--text-muted);">${p.datasetPublic ? 'No public download URL provided.' : 'Private / restricted dataset — not publicly downloadable without permission.'}</p>`}
+          </div>
+
+          <div class="cs-section">
+            <div class="cs-num">16 / Documentation Download</div>
+            <h3 class="cs-heading">Documentation &amp; Code Attachments</h3>
+            ${docLinks.length
+              ? `<div style="display:flex;gap:8px;flex-wrap:wrap;">${docLinks.map((d) => `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">${esc(d.label)}</a>`).join('')}</div>`
+              : '<p style="margin:0;color:var(--text-muted);">No technical documentation links attached yet.</p>'}
+          </div>
+        `;
+
+        $('caseStudyModal').classList.add('open');
+        try { history.replaceState(null, '', '#project/' + encodeURIComponent(id)); } catch (e) { /* ignore */ }
+      }
+
+      function closeModal(id) {
+        const m = $(id);
+        if (m) m.classList.remove('open');
+        if (id === 'caseStudyModal') {
+          activeCaseId = null;
+          try { if (location.hash.startsWith('#project/')) history.replaceState(null, '', '#projects'); } catch (e) { /* ignore */ }
+        }
+      }
+
+      // -------------------- EDITOR WORKFLOW --------------------
+      function openEditor(proj) {
+        editingId = proj ? proj.id : null;
+        pendingImageData = proj ? (proj.dashboardImg || '') : '';
+        pendingCsvPreview = proj ? (proj.csvPreview || null) : null;
+
+        $('editorModalTitle').textContent = proj ? 'Edit Project' : 'Add Project Manually';
+        $('pTitle').value = proj ? (proj.title || '') : '';
+        $('pCategory').value = proj ? (proj.category || 'Data Analytics') : 'Data Analytics';
+        $('pDomain').value = proj ? (proj.domain || '') : '';
+        $('pDate').value = proj ? (proj.date || '') : new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+        $('pStatus').value = proj ? (proj.status || 'draft') : 'draft';
+        $('pVersion').value = proj ? (proj.version || 'v1.0') : 'v1.0';
+        $('pTools').value = proj ? (proj.tools || []).join(', ') : '';
+        $('pShortDesc').value = proj ? (proj.shortDesc || '') : '';
+        $('pGithubUrl').value = proj ? (proj.githubUrl || '') : '';
+
+        $('pDatasetFile').value = '';
+        $('pDatasetType').value = proj ? (proj.datasetType || 'CSV') : 'CSV';
+        $('pDatasetName').value = proj ? (proj.datasetName || '') : '';
+        $('pDatasetSize').value = proj ? (proj.datasetSize || '') : '';
+        $('pDatasetShape').value = proj ? (proj.datasetShape || '') : '';
+        $('pDatasetSource').value = proj ? (proj.datasetSource || '') : '';
+        $('pDatasetLicence').value = proj ? (proj.datasetLicence || '') : '';
+        $('pDatasetPublic').value = proj && proj.datasetPublic ? 'true' : 'false';
+        $('pDatasetUrl').value = proj ? (proj.datasetUrl || '') : '';
+        $('pDatasetDesc').value = proj ? (proj.datasetDesc || '') : '';
+
+        $('pDashImgFile').value = '';
+        $('pDashKpis').value = proj ? (proj.dashKpis || []).join(', ') : '';
+        $('pPowerBiUrl').value = proj ? (proj.powerBiUrl || '') : '';
+        $('pTableauUrl').value = proj ? (proj.tableauUrl || '') : '';
+        $('pExcelUrl').value = proj ? (proj.excelUrl || '') : '';
+        $('pPdfReportUrl').value = proj ? (proj.pdfReportUrl || '') : '';
+        $('pDashEmbed').value = proj && proj.dashEmbed ? 'true' : 'false';
+        $('pDashDesc').value = proj ? (proj.dashDesc || '') : '';
+
+        $('pPythonUrl').value = proj ? (proj.pythonUrl || '') : '';
+        $('pNotebookUrl').value = proj ? (proj.notebookUrl || '') : '';
+        $('pSqlUrl').value = proj ? (proj.sqlUrl || '') : '';
+        $('pDaxUrl').value = proj ? (proj.daxUrl || '') : '';
+        $('pDocsUrl').value = proj ? (proj.docsUrl || '') : '';
+        $('pResearchUrl').value = proj ? (proj.researchUrl || '') : '';
+        $('pCodeSample').value = proj ? (proj.codeSample || '') : '';
+
+        $('pProblem').value = proj ? (proj.problem || '') : '';
+        $('pObjectives').value = proj ? (proj.objectives || []).join('\n') : '';
+        $('pCleaning').value = proj ? (proj.cleaning || '') : '';
+        $('pEda').value = proj ? (proj.eda || '') : '';
+        $('pApproach').value = proj ? (proj.approach || '') : '';
+        $('pFindings').value = proj ? (proj.findings || []).join('\n') : '';
+        $('pInsights').value = proj ? (proj.insights || []).join('\n') : '';
+        $('pRecommendations').value = proj ? (proj.recommendations || []).join('\n') : '';
+        $('pLimitations').value = proj ? (proj.limitations || '') : '';
+        $('pConclusion').value = proj ? (proj.conclusion || '') : '';
+        $('pFuture').value = proj ? (proj.future || '') : '';
+
+        const csvBox = $('editorCsvPreviewBox');
+        if (pendingCsvPreview && pendingCsvPreview.headers && pendingCsvPreview.headers.length) {
+          csvBox.innerHTML = renderCsvTableHtml(pendingCsvPreview);
+          csvBox.style.display = 'block';
+        } else {
+          csvBox.innerHTML = '';
+          csvBox.style.display = 'none';
+        }
+
+        const imgWrap = $('editorImgPreviewWrap');
+        if (pendingImageData) {
+          $('editorImgPreview').src = pendingImageData;
+          imgWrap.style.display = 'block';
+        } else {
+          $('editorImgPreview').src = '';
+          imgWrap.style.display = 'none';
+        }
+
+        $('editorModal').classList.add('open');
+      }
+
+      function saveProjectFromForm(forceStatus) {
+        const title = $('pTitle').value.trim();
+        if (!title) { notify('Project title is required.'); return; }
+        const nowDate = new Date().toISOString().slice(0, 10);
+
+        const item = {
+          id: editingId || ('proj-' + Date.now()),
+          title: title,
+          category: $('pCategory').value,
+          domain: $('pDomain').value.trim(),
+          date: $('pDate').value.trim(),
+          status: forceStatus || $('pStatus').value,
+          version: $('pVersion').value.trim() || 'v1.0',
+          updatedAt: nowDate,
+          tools: $('pTools').value.split(',').map((s) => s.trim()).filter(Boolean),
+          shortDesc: $('pShortDesc').value.trim(),
+          githubUrl: safeUrl($('pGithubUrl').value),
+          datasetType: $('pDatasetType').value,
+          datasetName: $('pDatasetName').value.trim(),
+          datasetSize: $('pDatasetSize').value.trim(),
+          datasetShape: $('pDatasetShape').value.trim(),
+          datasetSource: $('pDatasetSource').value.trim(),
+          datasetLicence: $('pDatasetLicence').value.trim(),
+          datasetPublic: $('pDatasetPublic').value === 'true',
+          datasetUrl: safeUrl($('pDatasetUrl').value),
+          datasetDesc: $('pDatasetDesc').value.trim(),
+          csvPreview: pendingCsvPreview,
+          dashboardImg: pendingImageData,
+          dashKpis: $('pDashKpis').value.split(',').map((s) => s.trim()).filter(Boolean),
+          powerBiUrl: safeUrl($('pPowerBiUrl').value),
+          tableauUrl: safeUrl($('pTableauUrl').value),
+          excelUrl: safeUrl($('pExcelUrl').value),
+          pdfReportUrl: safeUrl($('pPdfReportUrl').value),
+          dashEmbed: $('pDashEmbed').value === 'true',
+          dashDesc: $('pDashDesc').value.trim(),
+          pythonUrl: safeUrl($('pPythonUrl').value),
+          notebookUrl: safeUrl($('pNotebookUrl').value),
+          sqlUrl: safeUrl($('pSqlUrl').value),
+          daxUrl: safeUrl($('pDaxUrl').value),
+          docsUrl: safeUrl($('pDocsUrl').value),
+          researchUrl: safeUrl($('pResearchUrl').value),
+          codeSample: $('pCodeSample').value.trim(),
+          problem: $('pProblem').value.trim(),
+          objectives: linesToArray($('pObjectives').value),
+          cleaning: $('pCleaning').value.trim(),
+          eda: $('pEda').value.trim(),
+          approach: $('pApproach').value.trim(),
+          findings: linesToArray($('pFindings').value),
+          insights: linesToArray($('pInsights').value),
+          recommendations: linesToArray($('pRecommendations').value),
+          limitations: $('pLimitations').value.trim(),
+          conclusion: $('pConclusion').value.trim(),
+          future: $('pFuture').value.trim()
+        };
+
+        if (editingId) {
+          const idx = store.projects.findIndex((p) => p.id === editingId);
+          if (idx !== -1) store.projects[idx] = item;
+          notify('Project updated.');
+        } else {
+          store.projects.unshift(item);
+          notify(item.status === 'published' ? 'Project published.' : 'Saved as draft.');
+        }
+        persist();
+        renderAll();
+        closeModal('editorModal');
+      }
+
+      // -------------------- EXPORT & BACKUP --------------------
+      function triggerDownload(filename, content, mime) {
+        const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportUpdatedHtml() {
+        const clone = document.documentElement.cloneNode(true);
+        // Reset transient UI states in exported copy
+        const op = clone.querySelector('#ownerPanel');
+        if (op) op.classList.remove('open');
+        clone.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
+        const toastEl = clone.querySelector('#toast');
+        if (toastEl) toastEl.classList.remove('show');
+        const dataScript = clone.querySelector('#portfolio-data');
+        if (dataScript) {
+          const safeJson = JSON.stringify(store, null, 2).replace(/</g, '\\u003c');
+          dataScript.textContent = '\n' + safeJson + '\n';
+        }
+        triggerDownload('index.html', '<!DOCTYPE html>\n' + clone.outerHTML, 'text/html;charset=utf-8');
+        notify('Downloaded updated index.html — upload to GitHub Pages to publish.');
+      }
+
+      // -------------------- EVENT WIRING --------------------
+      function init() {
+        $('footerYear').textContent = String(new Date().getFullYear());
+        renderAll();
+
+        // Check hash route (#project/<id>)
+        if (location.hash.startsWith('#project/')) {
+          const id = decodeURIComponent(location.hash.slice('#project/'.length));
+          openCaseStudy(id);
+        }
+
+        // Mobile Nav
+        $('menuToggle').addEventListener('click', () => {
+          const open = $('mobileNav').classList.toggle('open');
+          $('menuToggle').setAttribute('aria-expanded', String(open));
+        });
+        $('mobileNav').addEventListener('click', (e) => {
+          if (e.target.closest('a')) {
+            $('mobileNav').classList.remove('open');
+            $('menuToggle').setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        // Search & Filters
+        $('projectSearch').addEventListener('input', renderProjects);
+        $('projectCategoryFilter').addEventListener('change', renderProjects);
+        $('projectToolFilter').addEventListener('change', renderProjects);
+        $('datasetSearch').addEventListener('input', renderDatasets);
+        $('datasetCategoryFilter').addEventListener('change', renderDatasets);
+        $('datasetTypeFilter').addEventListener('change', renderDatasets);
+
+        // Delegated Clicks (Open Case Study, Owner Edit/Publish/Delete)
+        document.body.addEventListener('click', (e) => {
+          const openBtn = e.target.closest('[data-open-case]');
+          if (openBtn) { openCaseStudy(openBtn.dataset.openCase); return; }
+
+          const editBtn = e.target.closest('[data-edit-id]');
+          if (editBtn) {
+            const proj = store.projects.find((p) => p.id === editBtn.dataset.editId);
+            if (proj) openEditor(proj);
+            return;
+          }
+
+          const togBtn = e.target.closest('[data-toggle-status]');
+          if (togBtn) {
+            const proj = store.projects.find((p) => p.id === togBtn.dataset.toggleStatus);
+            if (proj) {
+              proj.status = proj.status === 'published' ? 'draft' : 'published';
+              proj.updatedAt = new Date().toISOString().slice(0, 10);
+              persist();
+              renderAll();
+              notify(proj.status === 'published' ? 'Project published.' : 'Project moved to draft.');
+            }
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-delete-id]');
+          if (delBtn) {
+            const proj = store.projects.find((p) => p.id === delBtn.dataset.deleteId);
+            if (proj) {
+              pendingDeleteId = proj.id;
+              $('confirmDeleteText').textContent = `Delete "${proj.title}" from this browser? Export a JSON backup first if you want to keep a copy.`;
+              $('confirmDeleteModal').classList.add('open');
+            }
+          }
+        });
+
+        // Confirm Delete Modal
+        $('btnCancelDelete').addEventListener('click', () => { pendingDeleteId = null; closeModal('confirmDeleteModal'); });
+        $('btnConfirmDelete').addEventListener('click', () => {
+          if (pendingDeleteId) {
+            store.projects = store.projects.filter((p) => p.id !== pendingDeleteId);
+            pendingDeleteId = null;
+            persist();
+            renderAll();
+            notify('Project deleted.');
+          }
+          closeModal('confirmDeleteModal');
+        });
+
+        // Owner Workspace Toggle
+        function toggleOwnerPanel(forceOpen) {
+          const p = $('ownerPanel');
+          const open = typeof forceOpen === 'boolean' ? forceOpen : !p.classList.contains('open');
+          p.classList.toggle('open', open);
+          if (open) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        $('managePortfolioBtn').addEventListener('click', () => toggleOwnerPanel());
+        $('btnCloseOwner').addEventListener('click', () => toggleOwnerPanel(false));
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'u') {
+            e.preventDefault();
+            toggleOwnerPanel(true);
+          } else if (e.key === 'Escape') {
+            ['caseStudyModal', 'editorModal', 'profileModal', 'confirmDeleteModal'].forEach(closeModal);
+          }
+        });
+
+        // Owner Toolbar Actions
+        $('btnNewProject').addEventListener('click', () => openEditor(null));
+        $('btnLoadTemplate').addEventListener('click', () => {
+          const tpl = {
+            id: 'draft-template-' + Date.now(),
+            title: '[DRAFT TEMPLATE] Replace With Your Completed Project Title',
+            category: 'Supply Chain Analytics',
+            domain: 'Retail & Store Operations',
+            date: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+            status: 'draft',
+            version: 'v1.0',
+            updatedAt: new Date().toISOString().slice(0, 10),
+            tools: ['SQL', 'Python', 'Pandas', 'Power BI', 'Excel'],
+            shortDesc: 'Draft template showing all 16 case-study sections. Replace every placeholder with your own verified analysis before publishing.',
+            githubUrl: 'https://github.com/Mukeshkarn-DS',
+            datasetType: 'CSV',
+            datasetName: 'example_dataset.csv',
+            datasetSize: 'Replace with actual size',
+            datasetShape: 'Replace with actual rows x columns',
+            datasetSource: 'Replace with actual dataset source',
+            datasetLicence: 'Replace with actual licence',
+            datasetPublic: false,
+            datasetUrl: '',
+            datasetDesc: 'Describe your real dataset grain, timeframe, and columns here.',
+            csvPreview: null,
+            dashboardImg: '',
+            dashKpis: ['KPI 1', 'KPI 2', 'KPI 3'],
+            powerBiUrl: '', tableauUrl: '', excelUrl: '', pdfReportUrl: '', dashEmbed: false,
+            dashDesc: 'Describe your dashboard pages and filters here.',
+            pythonUrl: '', notebookUrl: '', sqlUrl: '', daxUrl: '', docsUrl: '', researchUrl: '',
+            codeSample: '-- Paste your verified SQL query, Python script, or DAX measure here',
+            problem: 'Write the specific business problem your project addresses.',
+            objectives: ['Objective 1', 'Objective 2'],
+            cleaning: 'Document how you handled missing values, duplicates, and formatting.',
+            eda: 'Summarize your verified exploratory findings.',
+            approach: 'Explain your SQL/Python/Power BI workflow.',
+            findings: ['Replace with verified finding 1', 'Replace with verified finding 2'],
+            insights: ['Replace with business insight'],
+            recommendations: ['Replace with actionable recommendation'],
+            limitations: 'Note dataset gaps, sample scope, or assumptions.',
+            conclusion: 'Summarize the practical business takeaway.',
+            future: 'List next analytical improvements.'
+          };
+          store.projects.unshift(tpl);
+          persist();
+          renderAll();
+          notify('Draft template added (hidden from public until you edit & publish).');
+        });
+
+        $('btnExportHtml').addEventListener('click', exportUpdatedHtml);
+        $('btnExportJson').addEventListener('click', () => {
+          triggerDownload('mukesh_portfolio_backup.json', JSON.stringify(store, null, 2), 'application/json');
+          notify('JSON backup downloaded.');
+        });
+        $('btnImportJson').addEventListener('click', () => $('importJsonInput').click());
+        $('importJsonInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              const parsed = JSON.parse(String(r.result || '{}'));
+              if (Array.isArray(parsed)) {
+                store.projects = parsed;
+              } else if (parsed && Array.isArray(parsed.projects)) {
+                store.projects = parsed.projects;
+                if (parsed.profile) store.profile = Object.assign(store.profile, parsed.profile);
+              } else {
+                throw new Error('Unrecognized JSON structure.');
+              }
+              persist();
+              renderAll();
+              notify('Backup restored (' + store.projects.length + ' projects).');
+            } catch (err) {
+              notify('Invalid JSON backup file.');
+            }
+          };
+          r.readAsText(file);
+          e.target.value = '';
+        });
+
+        // Profile Contact Modal
+        $('btnProfileSettings').addEventListener('click', () => {
+          $('profEmail').value = store.profile.email || '';
+          $('profPhone').value = store.profile.phone || '';
+          $('profResume').value = store.profile.resumeUrl || '';
+          $('profileModal').classList.add('open');
+        });
+        $('btnCloseProfile').addEventListener('click', () => closeModal('profileModal'));
+        $('btnCancelProfile').addEventListener('click', () => closeModal('profileModal'));
+        $('profileForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          store.profile.email = $('profEmail').value.trim();
+          store.profile.phone = $('profPhone').value.trim();
+          store.profile.resumeUrl = safeUrl($('profResume').value);
+          persist();
+          renderProfile();
+          closeModal('profileModal');
+          notify('Contact & resume settings updated.');
+        });
+
+        // Editor Form Events
+        $('btnCloseEditor').addEventListener('click', () => closeModal('editorModal'));
+        $('btnCancelEditor').addEventListener('click', () => closeModal('editorModal'));
+        $('btnSaveAsDraft').addEventListener('click', () => saveProjectFromForm('draft'));
+        $('projectEditorForm').addEventListener('submit', (e) => { e.preventDefault(); saveProjectFromForm(); });
+
+        $('pDatasetFile').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const ext = (file.name.split('.').pop() || '').toUpperCase();
+          if (!['CSV', 'XLSX', 'XLS', 'JSON', 'TXT'].includes(ext)) {
+            notify('Unsupported file type. Choose CSV, XLSX, XLS, JSON, or TXT.');
+            e.target.value = '';
+            return;
+          }
+          if (!$('pDatasetName').value.trim()) $('pDatasetName').value = file.name;
+          $('pDatasetType').value = ext;
+          const kb = Math.max(1, Math.round(file.size / 1024));
+          $('pDatasetSize').value = kb > 1024 ? (kb / 1024).toFixed(2) + ' MB' : kb + ' KB';
+
+          if (ext === 'CSV') {
+            if (file.size > 2 * 1024 * 1024) {
+              $('pDatasetFileStatus').textContent = 'File > 2 MB: metadata saved, local preview skipped. Host full file on GitHub/Drive.';
+              pendingCsvPreview = null;
+              return;
+            }
+            const r = new FileReader();
+            r.onload = () => {
+              const parsed = parseCsv(String(r.result || ''), 6);
+              pendingCsvPreview = { headers: parsed.headers, rows: parsed.rows };
+              $('pDatasetShape').value = `${parsed.totalRows.toLocaleString()} rows x ${parsed.totalCols} columns`;
+              $('pDatasetFileStatus').textContent = `CSV preview loaded (${parsed.totalRows.toLocaleString()} rows, ${parsed.totalCols} columns).`;
+              const box = $('editorCsvPreviewBox');
+              box.innerHTML = renderCsvTableHtml(pendingCsvPreview);
+              box.style.display = 'block';
+            };
+            r.readAsText(file);
+          } else {
+            pendingCsvPreview = null;
+            $('editorCsvPreviewBox').style.display = 'none';
+            $('pDatasetFileStatus').textContent = `${ext} file metadata captured. Paste a public GitHub or Google Drive URL above if visitors should download it.`;
+          }
+        });
+
+        $('pDashImgFile').addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            pendingImageData = await compressImage(file);
+            $('editorImgPreview').src = pendingImageData;
+            $('editorImgPreviewWrap').style.display = 'block';
+            notify('Dashboard screenshot preview ready.');
+          } catch (err) {
+            notify(err.message || 'Could not load image.');
+            e.target.value = '';
+          }
+        });
+
+        $('btnClearImg').addEventListener('click', () => {
+          pendingImageData = '';
+          $('pDashImgFile').value = '';
+          $('editorImgPreview').src = '';
+          $('editorImgPreviewWrap').style.display = 'none';
+        });
+
+        // Case Study Modal Actions
+        $('btnCloseCase').addEventListener('click', () => closeModal('caseStudyModal'));
+        $('btnPrintCase').addEventListener('click', () => window.print());
+        $('btnCopyCaseLink').addEventListener('click', () => {
+          const url = location.href.startsWith('http') ? location.href : ('https://mukeshkarn-ds.github.io/#project/' + encodeURIComponent(activeCaseId || ''));
+          copyText(url, 'Case study link copied.');
+        });
+
+        // Backdrop click-to-close
+        ['caseStudyModal', 'editorModal', 'profileModal', 'confirmDeleteModal'].forEach((id) => {
+          $(id).addEventListener('click', (e) => { if (e.target.id === id) closeModal(id); });
+        });
+
+        // Contact message formatter
+        $('contactForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const sender = $('cSender').value.trim();
+          const msg = $('cMessage').value.trim();
+          copyText(`Hi Mukesh,\n\nFrom: ${sender}\n${msg}`, 'Message formatted & copied.');
+          e.target.reset();
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
