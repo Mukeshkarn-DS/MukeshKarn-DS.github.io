@@ -610,7 +610,10 @@
       .modal-backdrop { position: static; background: none; padding: 0; }
       .modal-box { box-shadow: none; border: none; max-height: none; width: 100%; }
     }
-  </style>
+  
+/* Public GitHub Pages build: keep the local owner workspace out of the visitor interface. */
+#ownerPanel { display: none !important; visibility: hidden !important; }
+</style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -718,8 +721,8 @@
           <li><span class="meta-k">Education</span><span class="meta-v">B.Sc. Data Science</span></li>
           <li><span class="meta-k">Experience</span><span class="meta-v">Store Operations Auditor, Flipkart Minutes</span></li>
           <li><span class="meta-k">Target Roles</span><span class="meta-v">Data / BI / MIS / Supply Chain Analyst</span></li>
-          <li><span class="meta-k">Email</span><span id="heroEmailText" class="meta-v">Set via Manage Portfolio</span></li>
-          <li><span class="meta-k">Phone</span><span id="heroPhoneText" class="meta-v">Set via Manage Portfolio</span></li>
+          <li><span class="meta-k">Email</span><span id="heroEmailText" class="meta-v">Not provided</span></li>
+          <li><span class="meta-k">Phone</span><span id="heroPhoneText" class="meta-v">Not provided</span></li>
         </ul>
       </aside>
     </section>
@@ -939,7 +942,7 @@
             </li>
             <li>
               <span class="meta-k">Resume</span>
-              <span id="contactResumeCell" class="meta-v">Add link in Manage Portfolio</span>
+              <span id="contactResumeCell" class="meta-v">Not provided</span>
             </li>
           </ul>
         </div>
@@ -969,7 +972,6 @@
       <div class="footer-links">
         <a href="https://github.com/Mukeshkarn-DS" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/mukesh-karn-01-136kumar/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <button id="managePortfolioBtn" type="button" class="btn btn-sm" title="Open local project editor (Ctrl+Shift+U)">Manage Portfolio</button>
       </div>
     </div>
   </footer>
@@ -1489,11 +1491,11 @@
         const phone = String(store.profile.phone || '').trim();
         const resume = safeUrl(store.profile.resumeUrl);
 
-        $('heroEmailText').innerHTML = email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '<span style="color:var(--text-muted);font-weight:400;">Add via Manage Portfolio</span>';
-        $('heroPhoneText').innerHTML = phone ? `<a href="tel:${esc(phone.replace(/\s+/g, ''))}">${esc(phone)}</a>` : '<span style="color:var(--text-muted);font-weight:400;">Add via Manage Portfolio</span>';
+        $('heroEmailText').innerHTML = email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '<span style="color:var(--text-muted);font-weight:400;">Not provided</span>';
+        $('heroPhoneText').innerHTML = phone ? `<a href="tel:${esc(phone.replace(/\s+/g, ''))}">${esc(phone)}</a>` : '<span style="color:var(--text-muted);font-weight:400;">Not provided</span>';
 
-        $('contactEmailCell').innerHTML = email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '<span style="color:var(--text-muted);font-weight:400;">Add in Manage Portfolio</span>';
-        $('contactPhoneCell').innerHTML = phone ? `<a href="tel:${esc(phone.replace(/\s+/g, ''))}">${esc(phone)}</a>` : '<span style="color:var(--text-muted);font-weight:400;">Add in Manage Portfolio</span>';
+        $('contactEmailCell').innerHTML = email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '<span style="color:var(--text-muted);font-weight:400;">Not provided</span>';
+        $('contactPhoneCell').innerHTML = phone ? `<a href="tel:${esc(phone.replace(/\s+/g, ''))}">${esc(phone)}</a>` : '<span style="color:var(--text-muted);font-weight:400;">Not provided</span>';
 
         const heroResume = $('heroResumeLink');
         if (resume) {
@@ -1506,7 +1508,7 @@
           heroResume.href = '#contact';
           heroResume.removeAttribute('target');
           heroResume.textContent = 'Resume';
-          $('contactResumeCell').innerHTML = '<span style="color:var(--text-muted);font-weight:400;">Add link in Manage Portfolio</span>';
+          $('contactResumeCell').innerHTML = '<span style="color:var(--text-muted);font-weight:400;">Not provided</span>';
         }
       }
 
