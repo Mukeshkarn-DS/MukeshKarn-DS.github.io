@@ -665,7 +665,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <button id="btnNewProject" type="button" class="btn btn-accent btn-sm">+ Add Project</button>
           <button id="btnLoadTemplate" type="button" class="btn btn-sm">Load Draft Template</button>
-          <button id="btnProfileSettings" type="button" class="btn btn-sm">Edit Contact &amp; Resume</button>
+          <button id="btnProfileSettings" type="button" class="btn btn-sm">Edit Email Settings</button>
           <button id="btnExportHtml" type="button" class="btn btn-primary btn-sm">Download Updated index.html</button>
           <button id="btnExportJson" type="button" class="btn btn-sm">Backup JSON</button>
           <button id="btnImportJson" type="button" class="btn btn-sm">Restore JSON</button>
@@ -728,7 +728,7 @@
           <a href="#projects" class="btn btn-primary">Explore Projects</a>
           <a href="https://github.com/Mukeshkarn-DS" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
           <a href="https://www.linkedin.com/in/mukesh-karn-01-136kumar/" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
-          <a id="heroResumeLink" href="#contact" class="btn">Resume</a>
+          
         </div>
 
         <div class="stats-strip">
@@ -753,10 +753,8 @@
           <li><span class="meta-k">Location</span><span class="meta-v">Kalyan, Maharashtra, India</span></li>
           <li><span class="meta-k">Education</span><span class="meta-v">B.Sc. Data Science</span></li>
           <li><span class="meta-k">Experience</span><span class="meta-v">Store Operations Auditor, Flipkart Minutes</span></li>
-          <li><span class="meta-k">Target Roles</span><span class="meta-v">Data / BI / MIS / Supply Chain Analyst</span></li>
           <li><span class="meta-k">Email</span><span id="heroEmailText" class="meta-v"><a href="mailto:mukeshkarn260@gmail.com">mukeshkarn260@gmail.com</a></span></li>
-          <li><span class="meta-k">Phone</span><span id="heroPhoneText" class="meta-v"><span style="color:var(--text-muted);font-weight:400;">Not added yet</span></span></li>
-        </ul>
+          </ul>
       </aside>
     </section>
 
@@ -768,31 +766,14 @@
           <h2 class="section-title">About Me</h2>
         </div>
       </div>
-      <div class="grid-2">
-        <div class="card">
-          <h3 style="margin:0 0 8px;font-size:16px;">Analytical Focus</h3>
-          <p style="margin:0;color:var(--text-secondary);font-size:14px;">
-            I am pursuing a <strong>B.Sc. in Data Science</strong> at <strong>B.K. Birla College, Kalyan, Maharashtra, India</strong>. My goal is to translate raw operational, retail, and e-commerce datasets into accurate tables, readable dashboards, and practical recommendations that business teams can verify and act upon.
-          </p>
-          <p style="margin:12px 0 0;color:var(--text-secondary);font-size:14px;">
-            Alongside academic study, my work as a <strong>Store Operations Auditor at Flipkart Minutes</strong> gave me ground-level exposure to inventory accuracy, product condition checks, expiry auditing, and day-to-day store operations—perspective I apply directly when framing supply chain and retail analytics questions.
-          </p>
-        </div>
-        <div class="card">
-          <h3 style="margin:0 0 10px;font-size:16px;">Target Positions</h3>
-          <div class="tag-row" style="margin-bottom:14px;">
-            <span class="badge badge-teal">Data Analyst</span>
-            <span class="badge badge-teal">Junior Data Analyst</span>
-            <span class="badge badge-blue">Business Analyst</span>
-            <span class="badge badge-blue">MIS Analyst</span>
-            <span class="badge">Operations Analyst</span>
-            <span class="badge">Supply Chain Analyst</span>
-            <span class="badge">Junior Data Scientist</span>
-          </div>
-          <p style="margin:0;font-size:13px;color:var(--text-muted);">
-            Every published project on this site is entered manually after completion—including dataset source, licence, methodology, limitations, and reproducible links.
-          </p>
-        </div>
+      <div class="card" style="max-width:900px;">
+        <h3 style="margin:0 0 8px;font-size:16px;">Data Analytics &amp; Business Insights</h3>
+        <p style="margin:0;color:var(--text-secondary);font-size:14px;">
+          I am a B.Sc. Data Science student at <strong>B.K. Birla College, Kalyan</strong>, building practical skills in data analysis, business intelligence, and evidence-based problem solving. I use tools such as <strong>SQL, Python, Excel, and Power BI</strong> to clean and explore data, develop clear dashboards, track performance indicators, and communicate findings that support informed business decisions.
+        </p>
+        <p style="margin:12px 0 0;color:var(--text-secondary);font-size:14px;">
+          My experience as a <strong>Store Operations Auditor at Flipkart Minutes</strong> has given me first-hand understanding of retail operations, inventory accuracy, product-condition checks, expiry audits, and operational processes. Combining this practical perspective with my analytics projects helps me approach business problems with both data and on-ground context. I am committed to continuous learning and producing reliable, well-documented analytical work.
+        </p>
       </div>
     </section>
 
@@ -1021,7 +1002,7 @@ The objective of this project is to develop an interactive Power BI dashboard th
         <div>
           <p class="section-eyebrow">09 / Get In Touch</p>
           <h2 class="section-title">Contact</h2>
-          <p class="section-desc">Available for entry-level Data Analyst, Business Analyst, MIS, Operations, Supply Chain, and Junior Data Scientist opportunities.</p>
+          <p class="section-desc">For professional enquiries, collaboration, and opportunities, please get in touch by email.</p>
         </div>
       </div>
       <div class="grid-2">
@@ -1041,12 +1022,8 @@ The objective of this project is to develop an interactive Power BI dashboard th
               <span id="contactEmailCell" class="meta-v"><a href="mailto:mukeshkarn260@gmail.com">mukeshkarn260@gmail.com</a></span>
             </li>
             <li>
-              <span class="meta-k">Phone</span>
-              <span id="contactPhoneCell" class="meta-v"><span style="color:var(--text-muted);font-weight:400;">Not added yet</span></span>
-            </li>
-            <li>
-              <span class="meta-k">Resume</span>
-              <span id="contactResumeCell" class="meta-v"><span style="color:var(--text-muted);font-weight:400;">Not added yet</span></span>
+              <span class="meta-k">Alternative Email</span>
+              <span id="contactAltEmailCell" class="meta-v"><span style="color:var(--text-muted);font-weight:400;">Not added yet</span></span>
             </li>
           </ul>
         </div>
@@ -1531,11 +1508,11 @@ The project strengthened practical skills in data analytics, business intelligen
     </div>
   </div>
 
-  <!-- PROFILE CONTACT & RESUME SETTINGS MODAL -->
+  <!-- PROFILE EMAIL SETTINGS MODAL -->
   <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
     <div class="modal-box narrow">
       <div class="modal-header">
-        <h2 id="profileModalTitle" style="margin:0;font-family:var(--font-serif);font-size:19px;">Contact &amp; Resume Settings</h2>
+        <h2 id="profileModalTitle" style="margin:0;font-family:var(--font-serif);font-size:19px;">Email Settings</h2>
         <button id="btnCloseProfile" type="button" class="btn btn-sm">Close</button>
       </div>
       <form id="profileForm" class="modal-body" style="display:grid;gap:12px;">
@@ -1544,12 +1521,8 @@ The project strengthened practical skills in data analytics, business intelligen
           <input id="profEmail" type="email" class="input" placeholder="e.g., mukesh.karn@example.com">
         </div>
         <div class="field">
-          <label for="profPhone">Your Phone Number</label>
-          <input id="profPhone" type="tel" class="input" placeholder="e.g., +91 98XXXXXXXX">
-        </div>
-        <div class="field">
-          <label for="profResume">Resume Download URL (Google Drive / GitHub PDF)</label>
-          <input id="profResume" type="url" class="input" placeholder="https://drive.google.com/file/d/...">
+          <label for="profAltEmail">Alternative Email Address (optional)</label>
+          <input id="profAltEmail" type="email" class="input" placeholder="Add a second professional email">
         </div>
         <p class="hint" style="margin:0;">After saving, click <strong>Download Updated index.html</strong> in the Owner Workspace to bake your contact details into the live file.</p>
         <div style="display:flex;justify-content:flex-end;gap:8px;">
@@ -1769,12 +1742,12 @@ The project strengthened practical skills in data analytics, business intelligen
           if (el && el.textContent.trim()) {
             const parsed = JSON.parse(el.textContent);
             return {
-              profile: Object.assign({ email: '', phone: '', resumeUrl: '' }, parsed.profile || {}),
+              profile: Object.assign({ email: 'mukeshkarn260@gmail.com', altEmail: '' }, parsed.profile || {}),
               projects: Array.isArray(parsed.projects) ? parsed.projects : []
             };
           }
         } catch (e) { /* fallback to empty */ }
-        return { profile: { email: '', phone: '', resumeUrl: '' }, projects: [] };
+        return { profile: { email: 'mukeshkarn260@gmail.com', altEmail: '' }, projects: [] };
       }
 
       function loadStore() {
@@ -1785,7 +1758,7 @@ The project strengthened practical skills in data analytics, business intelligen
             const local = JSON.parse(raw);
             if (local && Array.isArray(local.projects)) {
               return {
-                profile: Object.assign({ email: '', phone: '', resumeUrl: '' }, local.profile || embedded.profile),
+                profile: Object.assign({ email: 'mukeshkarn260@gmail.com', altEmail: '' }, local.profile || embedded.profile),
                 projects: local.projects
               };
             }
@@ -1925,29 +1898,14 @@ The project strengthened practical skills in data analytics, business intelligen
 
       // -------------------- RENDER PROFILE & CONTACT --------------------
       function renderProfile() {
-        const email = String(store.profile.email || '').trim();
-        const phone = String(store.profile.phone || '').trim();
-        const resume = safeUrl(store.profile.resumeUrl);
+        const email = String(store.profile.email || 'mukeshkarn260@gmail.com').trim();
+        const altEmail = String(store.profile.altEmail || '').trim();
 
-        $('heroEmailText').innerHTML = email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '<span style="color:var(--text-muted);font-weight:400;">Not added yet</span>';
-        $('heroPhoneText').innerHTML = phone ? `<a href="tel:${esc(phone.replace(/\s+/g, ''))}">${esc(phone)}</a>` : '<span style="color:var(--text-muted);font-weight:400;">Not added yet</span>';
-
-        $('contactEmailCell').innerHTML = email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '<span style="color:var(--text-muted);font-weight:400;">Not added yet</span>';
-        $('contactPhoneCell').innerHTML = phone ? `<a href="tel:${esc(phone.replace(/\s+/g, ''))}">${esc(phone)}</a>` : '<span style="color:var(--text-muted);font-weight:400;">Not added yet</span>';
-
-        const heroResume = $('heroResumeLink');
-        if (resume) {
-          heroResume.href = resume;
-          heroResume.target = '_blank';
-          heroResume.rel = 'noopener noreferrer';
-          heroResume.textContent = 'Download Resume';
-          $('contactResumeCell').innerHTML = `<a href="${esc(resume)}" target="_blank" rel="noopener noreferrer">Download Resume (PDF)</a>`;
-        } else {
-          heroResume.href = '#contact';
-          heroResume.removeAttribute('target');
-          heroResume.textContent = 'Resume';
-          $('contactResumeCell').innerHTML = '<span style="color:var(--text-muted);font-weight:400;">Not added yet</span>';
-        }
+        $('heroEmailText').innerHTML = `<a href="mailto:${esc(email)}">${esc(email)}</a>`;
+        $('contactEmailCell').innerHTML = `<a href="mailto:${esc(email)}">${esc(email)}</a>`;
+        $('contactAltEmailCell').innerHTML = altEmail
+          ? `<a href="mailto:${esc(altEmail)}">${esc(altEmail)}</a>`
+          : '<span style="color:var(--text-muted);font-weight:400;">Not added yet</span>';
       }
 
       // -------------------- RENDER ALL SECTIONS --------------------
@@ -2698,9 +2656,8 @@ The project strengthened practical skills in data analytics, business intelligen
 
         // Profile Contact Modal
         $('btnProfileSettings').addEventListener('click', () => {
-          $('profEmail').value = store.profile.email || '';
-          $('profPhone').value = store.profile.phone || '';
-          $('profResume').value = store.profile.resumeUrl || '';
+          $('profEmail').value = store.profile.email || 'mukeshkarn260@gmail.com';
+          $('profAltEmail').value = store.profile.altEmail || '';
           $('profileModal').classList.add('open');
         });
         $('btnCloseProfile').addEventListener('click', () => closeModal('profileModal'));
@@ -2708,12 +2665,11 @@ The project strengthened practical skills in data analytics, business intelligen
         $('profileForm').addEventListener('submit', (e) => {
           e.preventDefault();
           store.profile.email = $('profEmail').value.trim();
-          store.profile.phone = $('profPhone').value.trim();
-          store.profile.resumeUrl = safeUrl($('profResume').value);
+          store.profile.altEmail = $('profAltEmail').value.trim();
           persist();
           renderProfile();
           closeModal('profileModal');
-          notify('Contact & resume settings updated.');
+          notify('Email settings updated.');
         });
 
         // Editor Form Events
