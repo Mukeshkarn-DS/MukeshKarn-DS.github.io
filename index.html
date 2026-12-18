@@ -613,6 +613,9 @@
   
 /* Public GitHub Pages build: keep the local owner workspace out of the visitor interface. */
 #ownerPanel { display: none !important; visibility: hidden !important; }
+
+/* Public build: hide local owner controls from visitors. */
+#managePortfolioBtn, #ownerPanel { display: none !important; visibility: hidden !important; }
 </style>
 </head>
 <body>
@@ -972,6 +975,7 @@
       <div class="footer-links">
         <a href="https://github.com/Mukeshkarn-DS" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/mukesh-karn-01-136kumar/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button id="managePortfolioBtn" type="button" class="btn btn-sm" title="Open local project editor (Ctrl+Shift+U)">Manage Portfolio</button>
       </div>
     </div>
   </footer>
