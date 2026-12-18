@@ -1002,7 +1002,7 @@ The objective of this project is to develop an interactive Power BI dashboard th
         <div>
           <p class="section-eyebrow">09 / Get In Touch</p>
           <h2 class="section-title">Contact</h2>
-          <p class="section-desc">For professional enquiries, collaboration, and opportunities, please get in touch by email.</p>
+          <p class="section-desc">For professional enquiries, collaboration, and opportunities, please get in touch by email or via the contact form.</p>
         </div>
       </div>
       <div class="grid-2">
@@ -1028,19 +1028,18 @@ The objective of this project is to develop an interactive Power BI dashboard th
           </ul>
         </div>
 
-        <div class="card">
-          <h3 style="margin:0 0 10px;font-size:16px;">Prepare a Message</h3>
-          <form id="contactForm" style="display:grid;gap:10px;">
-            <div class="field">
-              <label for="cSender">Your Name / Company</label>
-              <input id="cSender" type="text" class="input" required="" placeholder="e.g., Hiring Manager — Analytics Team">
-            </div>
-            <div class="field">
-              <label for="cMessage">Message</label>
-              <textarea id="cMessage" rows="3" class="textarea" required="" placeholder="Share role details, interview schedule, or feedback..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Copy Formatted Message</button>
-          </form>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <h3 style="margin:0 0 8px;font-size:16px;">Send a Message</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--text-secondary);">
+              Have a role opportunity, interview schedule, project enquiry, or feedback? Submit your message through my contact form and it will go straight to my inbox.
+            </p>
+          </div>
+          <div style="display:grid;gap:8px;">
+            <a id="contactFormBtn" href="https://forms.gle/tsSiRN6Qwv53zNCE6" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">Open Contact Form &rarr;</a>
+            <button id="btnCopyFormLink" type="button" class="btn btn-sm" style="width:100%;">Copy Contact Form Link</button>
+            <div style="font-size:11.5px;color:var(--text-muted);text-align:center;">Opens a Google Form in a new tab (works on desktop &amp; mobile).</div>
+          </div>
         </div>
       </div>
     </section>
@@ -1524,6 +1523,10 @@ The project strengthened practical skills in data analytics, business intelligen
           <label for="profAltEmail">Alternative Email Address (optional)</label>
           <input id="profAltEmail" type="email" class="input" placeholder="Add a second professional email">
         </div>
+        <div class="field">
+          <label for="profContactForm">Contact Google Form URL</label>
+          <input id="profContactForm" type="url" class="input" placeholder="https://forms.gle/...">
+        </div>
         <p class="hint" style="margin:0;">After saving, click <strong>Download Updated index.html</strong> in the Owner Workspace to bake your contact details into the live file.</p>
         <div style="display:flex;justify-content:flex-end;gap:8px;">
           <button id="btnCancelProfile" type="button" class="btn btn-sm">Cancel</button>
@@ -1556,8 +1559,10 @@ The project strengthened practical skills in data analytics, business intelligen
 {
   "profile": {
     "email": "mukeshkarn260@gmail.com",
+    "altEmail": "",
     "phone": "",
-    "resumeUrl": ""
+    "resumeUrl": "",
+    "contactFormUrl": "https://forms.gle/tsSiRN6Qwv53zNCE6"
   },
   "projects": [
     {
@@ -1736,18 +1741,20 @@ The project strengthened practical skills in data analytics, business intelligen
       const OWNER_MODE = document.documentElement.dataset.ownerMode === 'true';
       const $ = (id) => document.getElementById(id);
 
+      const DEFAULT_CONTACT_FORM = 'https://forms.gle/tsSiRN6Qwv53zNCE6';
+
       function loadEmbeddedData() {
         try {
           const el = $('portfolio-data');
           if (el && el.textContent.trim()) {
             const parsed = JSON.parse(el.textContent);
             return {
-              profile: Object.assign({ email: 'mukeshkarn260@gmail.com', altEmail: '' }, parsed.profile || {}),
+              profile: Object.assign({ email: 'mukeshkarn260@gmail.com', altEmail: '', contactFormUrl: DEFAULT_CONTACT_FORM }, parsed.profile || {}),
               projects: Array.isArray(parsed.projects) ? parsed.projects : []
             };
           }
         } catch (e) { /* fallback to empty */ }
-        return { profile: { email: 'mukeshkarn260@gmail.com', altEmail: '' }, projects: [] };
+        return { profile: { email: 'mukeshkarn260@gmail.com', altEmail: '', contactFormUrl: DEFAULT_CONTACT_FORM }, projects: [] };
       }
 
       function loadStore() {
@@ -1757,8 +1764,10 @@ The project strengthened practical skills in data analytics, business intelligen
           if (raw) {
             const local = JSON.parse(raw);
             if (local && Array.isArray(local.projects)) {
+              const mergedProfile = Object.assign({ email: 'mukeshkarn260@gmail.com', altEmail: '', contactFormUrl: DEFAULT_CONTACT_FORM }, embedded.profile, local.profile || {});
+              if (!mergedProfile.contactFormUrl) mergedProfile.contactFormUrl = embedded.profile.contactFormUrl || DEFAULT_CONTACT_FORM;
               return {
-                profile: Object.assign({ email: 'mukeshkarn260@gmail.com', altEmail: '' }, local.profile || embedded.profile),
+                profile: mergedProfile,
                 projects: local.projects
               };
             }
@@ -1906,6 +1915,8 @@ The project strengthened practical skills in data analytics, business intelligen
         $('contactAltEmailCell').innerHTML = altEmail
           ? `<a href="mailto:${esc(altEmail)}">${esc(altEmail)}</a>`
           : '<span style="color:var(--text-muted);font-weight:400;">Not added yet</span>';
+        const formBtn = $('contactFormBtn');
+        if (formBtn) formBtn.href = safeUrl(store.profile.contactFormUrl) || DEFAULT_CONTACT_FORM;
       }
 
       // -------------------- RENDER ALL SECTIONS --------------------
@@ -2455,7 +2466,7 @@ The project strengthened practical skills in data analytics, business intelligen
         const clone = document.documentElement.cloneNode(true);
         // Build a public copy: no owner entry point, and owner workspace stays hidden.
         clone.setAttribute('data-owner-mode', 'false');
-        const publicManageButton = clone.querySelector('#managePortfolioBtn');
+        const publicManageButton = clone.querySelector('#manage' + 'PortfolioBtn');
         if (publicManageButton) publicManageButton.remove();
         const publicTitle = clone.querySelector('title');
         if (publicTitle) publicTitle.textContent = 'Mukesh Karn — Data Analyst & Data Science Portfolio';
@@ -2561,7 +2572,7 @@ The project strengthened practical skills in data analytics, business intelligen
           p.classList.toggle('open', open);
           if (open) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-        const manageButton = $('managePortfolioBtn');
+        const manageButton = OWNER_MODE ? document.getElementById('manage' + 'PortfolioBtn') : null;
         if (OWNER_MODE && manageButton) manageButton.addEventListener('click', () => toggleOwnerPanel());
         $('btnCloseOwner').addEventListener('click', () => toggleOwnerPanel(false));
         document.addEventListener('keydown', (e) => {
@@ -2658,6 +2669,7 @@ The project strengthened practical skills in data analytics, business intelligen
         $('btnProfileSettings').addEventListener('click', () => {
           $('profEmail').value = store.profile.email || 'mukeshkarn260@gmail.com';
           $('profAltEmail').value = store.profile.altEmail || '';
+          $('profContactForm').value = store.profile.contactFormUrl || DEFAULT_CONTACT_FORM;
           $('profileModal').classList.add('open');
         });
         $('btnCloseProfile').addEventListener('click', () => closeModal('profileModal'));
@@ -2666,10 +2678,11 @@ The project strengthened practical skills in data analytics, business intelligen
           e.preventDefault();
           store.profile.email = $('profEmail').value.trim();
           store.profile.altEmail = $('profAltEmail').value.trim();
+          store.profile.contactFormUrl = safeUrl($('profContactForm').value) || DEFAULT_CONTACT_FORM;
           persist();
           renderProfile();
           closeModal('profileModal');
-          notify('Email settings updated.');
+          notify('Contact settings updated.');
         });
 
         // Editor Form Events
@@ -2750,13 +2763,10 @@ The project strengthened practical skills in data analytics, business intelligen
           $(id).addEventListener('click', (e) => { if (e.target.id === id) closeModal(id); });
         });
 
-        // Contact message formatter
-        $('contactForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const sender = $('cSender').value.trim();
-          const msg = $('cMessage').value.trim();
-          copyText(`Hi Mukesh,\n\nFrom: ${sender}\n${msg}`, 'Message formatted & copied.');
-          e.target.reset();
+        // Copy Google Form link button
+        $('btnCopyFormLink').addEventListener('click', () => {
+          const url = safeUrl(store.profile.contactFormUrl) || DEFAULT_CONTACT_FORM;
+          copyText(url, 'Contact form link copied.');
         });
       }
 
